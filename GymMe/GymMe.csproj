@@ -15,7 +15,6 @@
     <RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="Program(1).cs" />
     <Content Update="appsettings(1).json" CopyToOutputDirectory="Never" />
     <PackageReference Include="FluentValidation" Version="12.2.0" />
     <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.1" />
@@ -25,36 +24,8 @@
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.3.1" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.14" />
-    <Compile Remove="Helpers.cs" />
-    <Compile Remove="Endpoints/AuthEndpoint.cs" />
-    <Compile Remove="Data/GymDbContext.cs" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.14" />
-    <Compile Remove="appsettings.developement.json" />
-    <Compile Remove="appsettings.Developement.json.cs" />
-    <Compile Remove="appsettings.Development.json.cs" />
     <Content Update="appsettings.Development.json" CopyToOutputDirectory="Never" />
-    <Compile Remove="D.T.O/Request/RegisterDTO.cs" />
-    <Compile Remove="Services/AuthService.cs" />
-    <Compile Remove="Endpoints/UserRegisterEndpoint.cs" />
-    <Compile Remove="MemberTest.cs" />
-    <Compile Remove="ServiceCollectionExtensions.cs" />
-    <Compile Remove="EndpointExtensions.cs" />
     <PackageReference Include="FluentResults" Version="4.0.0" />
-    <Compile Remove="ValidationFilter.cs" />
-    <EmbeddedResource Include="bin/Debug/GymMe.dll" />
-    <Compile Remove="ExampleClass.cs" />
-    <Compile Remove="ExampleEndpoint.cs" />
-    <Compile Remove="Features/GymPlans/Migrate&amp;DeletePlan.cs" />
-    <Compile Remove="CreateAdmin.cs" />
-    <Compile Remove="Models/PaginationHelper.cs" />
-    <Compile Remove="Extensions/AuthenticationAndAuthorizationExtensions.cs" />
-    <Compile Remove="Extensions/DIServiceExtensions.cs" />
-    <Compile Remove="Features/Memberships/UpdateMembership/UpdateMembershipHwndler.cs" />
-    <Compile Remove="Features/Accounts/Login/LoginEndpont.cs" />
-    <Compile Remove="Features/Accounts/Login/LoginValidator.cs" />
-    <Compile Remove="Features/Accounts/RegisterTrainer/RegisterTrainerValidator.cs" />
-    <Compile Remove="Features/Accounts/RegisterAndCreateMember/RegisterMemberValidator.cs" />
-    <Compile Remove="Features/Members/CreateMember/CreateMemberValidator.cs" />
-    <Compile Remove="Features/Members/UpdateMember/UpdateMemberValidator.cs" />
   </ItemGroup>
 </Project>

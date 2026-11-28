@@ -1,6 +1,12 @@
 namespace GymMe.Features.Members.GetAllMembers;
 
-public sealed record MemberResponse(int Id, string Name, int Age, int GymPlanId, string GymPlanName, decimal GymPlanPrice);
+public sealed record MemberResponse(
+    int Id, 
+    string Name, 
+    int Age, 
+    int GymPlanId, 
+    string GymPlanName, 
+    decimal GymPlanPrice);
 
 public class GetAllMembersHandler(AppDbContext db)
 {

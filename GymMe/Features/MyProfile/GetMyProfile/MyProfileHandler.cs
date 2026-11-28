@@ -18,7 +18,7 @@ public class GetMyProfileHandler(AppDbContext db)
         {
             var member = await db.Members
                 .AsNoTracking()
-                .Where(x => x.Id == myId)
+                .Where(x => x.UserId == myId)
                 .Select(x => new MyProfileResponse(
                     x.Id,
                     x.Name,
@@ -33,6 +33,6 @@ public class GetMyProfileHandler(AppDbContext db)
             if(member is null)
                 return Result.Fail<MyProfileResponse>("No Member profile is linked to this account!");
                 
-            return Result.Ok();    
+            return Result.Ok(member);    
         }
 }
