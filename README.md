@@ -9,59 +9,72 @@ A modern backend API for gym management built with **.NET Core Minimal APIs**, *
 ```text
 
 GymMe (Solution)
-└── GymMe (Project)
-    ├── Data/
-    │   └── AppDbContext.cs
-    ├── Extensions/
-    │   ├── AuthenticationExtension.cs
-    │   ├── AuthorizationExtension.cs
-    │   ├── DIServiceExtensions.cs
-    │   ├── EndpointExtensions.cs
-    │   ├── RateLimitingExtensions.cs
-    │   └── SwaggerExtensions.cs
-    ├── Features/
-    │   ├── Accounts/
-    │   │   ├── Login/
-    │   │   ├── RegisterAndCreateMember/
-    │   │   └── RegisterTrainer/
-    │   ├── GymPlans/
-    │   │   ├── CreatePlan/
-    │   │   ├── DeletePlan/
-    │   │   ├── GetAllPlans/
-    │   │   ├── GetPlan/
-    │   │   ├── Migrate&DeletePlan/
-    │   │   └── UpdatePlan/
-    │   ├── Members/
-    │   │   ├── CreateMember/
-    │   │   ├── DeleteMember/
-    │   │   ├── GetAllMember/
-    │   │   ├── GetMember/
-    │   │   └── UpdateMember/
-    │   └── Memberships/
-    │       ├── CreateMembership/
-    │       └── GetMembership/
-    ├── Globals/
-    │   ├── GlobalExceptionHandler.cs
-    │   ├── GlobalUsings.cs
-    │   └── GlobalValidationFilter.cs
-    ├── Helper/
-    │   ├── FluentResults.cs
-    │   └── Pagination.cs
-    ├── Models/
-    │   ├── GymPlan.cs
-    │   ├── Member.cs
-    │   ├── Membership.cs
-    │   ├── Role.cs
-    │   └── User.cs
-    ├── Others/
-    │   └── launchSettings.json
-    ├── Properties/
-    │   └── launchSettings.json
-    ├── appsettings.json
-    ├── GymMe.csproj
-    └── Program.cs
+├── GymMe (Project)
+│   ├── Data/
+│   │   └── AppDbContext.cs
+│   ├── Extensions/
+│   │   ├── AuthenticationExtension.cs
+│   │   ├── AuthorizationExtension.cs
+│   │   ├── DatabaseSeedExtension.cs
+│   │   ├── EndpointExtensions.cs
+│   │   ├── RateLimitingExtensions.cs
+│   │   ├── ServiceExtensions.cs
+│   │   ├── SwaggerExtensions.cs
+│   │   └── ValidationExtensions.cs
+│   ├── Features/
+│   │   ├── Accounts/
+│   │   │   ├── Login/
+│   │   │   ├── RegisterAndCreateMember/
+│   │   │   └── RegisterTrainer/
+│   │   ├── GymPlans/
+│   │   │   ├── CreatePlan/
+│   │   │   ├── DeletePlan/
+│   │   │   ├── GetAllPlans/
+│   │   │   ├── GetPlan/
+│   │   │   ├── Migrate&DeletePlan/
+│   │   │   └── UpdatePlan/
+│   │   ├── Members/
+│   │   │   ├── CreateMember/
+│   │   │   ├── DeleteMember/
+│   │   │   ├── GetAllMember/
+│   │   │   ├── GetMember/
+│   │   │   └── UpdateMember/
+│   │   ├── Memberships/
+│   │   │   ├── CreateMembership/
+│   │   │   ├── DeleteMembership/
+│   │   │   ├── GetAllMembership/
+│   │   │   ├── GetMembership/
+│   │   │   └── UpdateMembership/
+│   │   ├── MyProfile/
+│   │   │   └── GetMyProfile/
+│   │   └── TrainingSessions/
+│   │       ├── CreateTrainingSession
+│   ├── Globals/
+│   │   ├── GlobalExceptionHandler.cs
+│   │   ├── GlobalUsings.cs
+│   │   └── GlobalValidationFilter.cs
+│   ├── Helper/
+│   │   ├── CacheTags.cs
+│   │   ├── FluentResults.cs
+│   │   ├── Pagination.cs
+│   │   └── PaginationQuery.cs
+│   ├── Models/
+│   │   ├── GymPlan.cs
+│   │   ├── Member.cs
+│   │   ├── Membership.cs
+│   │   ├── Role.cs
+│   │   ├── TrainingSession.cs
+│   │   └── User.cs
+│   ├── Others/
+│   │   └── launchSettings.json
+│   ├── Properties/
+│   │   └── launchSettings.json
+│   ├── appsettings.json
+│   ├── GymMe.csproj
+│   └── Program.cs
 ├── GymMe.slnx
 └── README.md
+
 
 
 
