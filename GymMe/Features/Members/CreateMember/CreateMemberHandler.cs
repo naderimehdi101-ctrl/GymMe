@@ -1,7 +1,17 @@
 namespace GymMe.Features.Members.CreateMember;
 
-public sealed record CreateMemberRequest(string Name, int Age, int GymPlanId);
-public sealed record MemberResponse(int Id, string Name, int Age, int GymPlanId, string GymPlanName, decimal GymPlanPrice);
+public sealed record CreateMemberRequest(
+    string Name, 
+    DateOnly DateOfBirth, 
+    int GymPlanId);
+    
+public sealed record MemberResponse(
+    int Id, 
+    string Name, 
+    int Age, 
+    int GymPlanId, 
+    string GymPlanName, 
+    decimal GymPlanPrice);
 
 public class CreateMemberHandler(AppDbContext db)
 {
@@ -16,7 +26,7 @@ public class CreateMemberHandler(AppDbContext db)
         var newMember = new Member
         {
             Name = request.Name,
-            Age = request.Age,
+            DateOfBirth = request.DateOfBirth,
             GymPlanId = request.GymPlanId,
             GymPlan = plan
         };

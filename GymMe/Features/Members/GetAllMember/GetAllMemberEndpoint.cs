@@ -1,4 +1,3 @@
-using GymMe.RateLimiting;
 
 namespace GymMe.Features.Members.GetAllMembers;
 
@@ -9,12 +8,11 @@ public static class GetAllMembersEndpoint
         app.MapGet("/members", async 
         (
             GetAllMembersHandler handler,
-            CancellationToken ct, 
-            int? lastId = null, 
-            int pageSize = 20
+            [AsParameters] PaginationQuery query,
+            CancellationToken ct
             ) =>
         {
-            var result = await handler.HandleAsync(lastId, pageSize, ct);
+            var result = await handler.HandleAsync(query, ct);
             if(result.IsFailed)
                 return result.ToProblemDetails();
                 

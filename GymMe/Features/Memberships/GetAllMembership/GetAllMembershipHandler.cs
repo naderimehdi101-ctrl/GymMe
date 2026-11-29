@@ -1,5 +1,5 @@
 
-namespace GymMe.Features.Membership.GetAllMembership;
+namespace GymMe.Features.Memberships.GetAllMembership;
 
 public sealed record MembershipResponse(
     int Id,
@@ -16,26 +16,25 @@ public sealed record MembershipResponse(
 public class GetAllMembershipHandler(AppDbContext db)
 {
     public async Task<Result<CursorPagedResponse<MembershipResponse>>> HandleAsync(
-        int? lastId,
-        int pageSize,
+        [AsParameters] PaginationQuery query,
         CancellationToken ct = default)
     {
         var pagedMemberships = await db.Memberships
         .AsNoTracking()
-            .Where(x => lastId == null || x.Id > lastId)
+            .Where(x => query.LastId == null || x.Id > query.LastId)
             .OrderBy(x => x.Id)
-            .Select(x => new MemberResponse(
+            .Select(x => new MembershipResponse(
                 x.Id,
                 x.MemberId,
-                x.MemberName,
-                x.GymPlanid,
-                x.GymPlanName,
-                x.GymPlanPrice,
+                x.Member.Name,
+                x.GymPlanId,
+                x.GymPlan.Name,
+                x.GymPlan.Price,
                 x.StartDate,
                 x.EndDate,
                 x.IsActive
-            ));
-            .ToCursorPageAsync(lastId, pageSize, x => x.Id, ct);
+            ))
+            .ToCursorPageAsync(query.LastId, query.PageSize, x => x.Id, ct);
 
         return Result.Ok(pagedMemberships);
     }

@@ -1,54 +1,65 @@
-
-
-
-global using Microsoft.EntityFrameworkCore;
-global using FluentValidation;
-global using FluentResults;
-global using System;
-global using System.Text;
-global using Microsoft.AspNetCore.Mvc.Filters;
-global using Microsoft.AspNetCore.Mvc;
-global using Microsoft.AspNetCore.OutputCaching; 
-global using GymMe.Data;
-global using GymMe.Model;
-global using GymMe.Extensions;
-global using GymMe.Helpers;
-global using GymMe.RateLimiting;
-global using GymMe;
-global using Microsoft.OpenApi;
-global using Microsoft.AspNetCore.Identity;
-global using Microsoft.AspNetCore.Authentication.JwtBearer;
-global using Microsoft.IdentityModel.Tokens;
-global using Microsoft.Extensions.DependencyInjection;
+// System
 global using System.ComponentModel.DataAnnotations;
+global using System.IdentityModel.Tokens.Jwt;
 global using System.Net;
-global using GymMe.GlobalValidator;
-global using GymMe.GlobalExceptionHandler;
 global using System.Security.Claims;
+global using System.Text;
 global using System.Threading.RateLimiting;
-global using Microsoft.Extensions.Options;
-global using Microsoft.IdentityModel.JsonWebTokens;
 global using JwtRegisteredClaimNames = System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames;
 
+// Microsoft & ASP.NET Core
+global using Microsoft.AspNetCore.Authentication.JwtBearer;
+global using Microsoft.AspNetCore.Identity;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.AspNetCore.OutputCaching;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.Extensions.Options;
+global using Microsoft.IdentityModel.Tokens;
+global using Microsoft.OpenApi;
 
+// Third-Party Packages
+global using FluentResults;
+global using FluentValidation;
 
-// Namespaces //
+// GymMe Core & Infrastructure
+global using GymMe;
+global using GymMe.Data;
+global using GymMe.Extensions;
+global using GymMe.GlobalExceptionHandler;
+global using GymMe.GlobalValidator;
+global using GymMe.Helpers;
+global using GymMe.Model;
+global using GymMe.RateLimiting;
+
+// Features: Accounts
 global using GymMe.Features.Accounts.Login;
+global using GymMe.Features.Accounts.RegisterAndCreateMember;
 global using GymMe.Features.Accounts.RegisterMember;
 global using GymMe.Features.Accounts.RegisterTrainer;
+
+// Features: GymPlans
 global using GymMe.Features.GymPlans.CreatePlan;
 global using GymMe.Features.GymPlans.DeletePlan;
 global using GymMe.Features.GymPlans.GetAllPlans;
 global using GymMe.Features.GymPlans.GetPlan;
+global using GymMe.Features.GymPlans.MigrateAndDeletePlan;
 global using GymMe.Features.GymPlans.UpdatePlan;
+
+// Features: Members
 global using GymMe.Features.Members.CreateMember;
 global using GymMe.Features.Members.DeleteMember;
 global using GymMe.Features.Members.GetAllMembers;
 global using GymMe.Features.Members.GetMember;
 global using GymMe.Features.Members.UpdateMember;
+
+// Features: Memberships
 global using GymMe.Features.Memberships.CreateMembership;
 global using GymMe.Features.Memberships.DeleteMembership;
 global using GymMe.Features.Memberships.GetMembership;
 global using GymMe.Features.Memberships.UpdateMembership;
-global using GymMe.Features.GymPlans.MigrateAndDeletePlan;
-global using GymMe.Features.Accounts.RegisterAndCreateMember;
+
+// Features: TrainingSessions
+global using GymMe.Features.TrainingSessions.CreateTrainingSession;
+
+// Features: MyProfile
+global using GymMe.Features.MyProfile.GetMyProfile;

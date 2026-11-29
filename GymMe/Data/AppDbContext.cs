@@ -7,12 +7,17 @@ public class AppDbContext : DbContext
     public DbSet<Member> Members { get; set; } = null!;
     public DbSet<Membership> Memberships { get; set; } = null!;
     public DbSet<User> Users { get; set; } = null!;
+    public DbSet<TrainingSession> TrainingSessions { get; set; } = null!;
 
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {
         
     }
-
+    
+    /*Why its protected:
+    so that OnModelCreating shoulf be only inheritable by
+    DbContext and classes that inherits DbContext*/
+    
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -37,8 +42,19 @@ public class AppDbContext : DbContext
             .IsUnique();
         modelBuilder.Entity<User>()
             .Property(x => x.Role)
-            .HasConversion<string>();    
-            
-                    
+            .HasConversion<string>();
+        modelBuilder.Entity<TrainingSession>()
+            .HasOne(x => x.Trainer)
+            .WithMany()
+            .HasForeignKey(x => x.TrainerId)
+            .OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<TrainingSession>()
+            .Property(x => x.Status)
+            .HasConversion<string>(); 
+        modelBuilder.Entity<TrainingSession>()
+            .HasOne(x => x.Member)
+            .WithMany()
+            .HasForeignKey(x => x.MemberId)
+            .OnDelete(DeleteBehavior.Restrict);    
     } 
 }

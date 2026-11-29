@@ -11,13 +11,12 @@ public sealed record MemberResponse(
 public class GetAllMembersHandler(AppDbContext db)
 {
     public async Task<Result<CursorPagedResponse<MemberResponse>>> HandleAsync(
-        int? lastId, 
-        int pageSize, 
+        [AsParameters] PaginationQuery query,
         CancellationToken ct = default)
     {
         var pagedMembers = await db.Members
         .AsNoTracking()
-            .Where(x => lastId == null || x.Id > lastId)
+            .Where(x => query.LastId == null || x.Id > query.LastId)
             .OrderBy(x => x.Id)
             .Select(x => new MemberResponse(
                 x.Id,
@@ -27,7 +26,7 @@ public class GetAllMembersHandler(AppDbContext db)
                 x.GymPlan.Name,
                 x.GymPlan.Price
             ))
-            .ToCursorPageAsync(lastId, pageSize, x => x.Id, ct);
+            .ToCursorPageAsync(query.LastId, query.PageSize, x => x.Id, ct);
             
             return Result.Ok(pagedMembers);
     }

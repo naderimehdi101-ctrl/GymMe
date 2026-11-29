@@ -1,5 +1,5 @@
 
-namespace GymMe.Features.Membership.GetAllMembership;
+namespace GymMe.Features.Memberships.GetAllMembership;
 
 public static class GetAllMembershipEndpoint
 {
@@ -8,12 +8,11 @@ public static class GetAllMembershipEndpoint
         app.MapGet("/membership", async
         (
             GetAllMembershipHandler handler,
-            CancellationToken ct,
-            int? lastId = null,
-            int pageSize = 20
+            [AsParameters] PaginationQuery query,
+            CancellationToken ct
             ) =>
         {
-            var result = await handler.HandleAsync(lastId, pageSize, ct);
+            var result = await handler.HandleAsync(query, ct);
             if (result.IsFailed)
                 return result.ToProblemDetails();
 

@@ -1,3 +1,5 @@
+using Swashbuckle.AspNetCore.SwaggerGen;
+
 namespace GymMe.Extensions;
 
 public static class ValidationExtensions
@@ -34,4 +36,26 @@ public static class ValidationExtensions
     public static IRuleBuilderOptions<T, int> ValidPlanId<T>(this IRuleBuilder<T, int> ruleBuilder)
         => ruleBuilder
             .GreaterThan(0).WithMessage("GymPlanId must be greater than 0!");
+            
+    public static IRuleBuilderOptions<T, int> ValidMemberId<T>(this IRuleBuilder<T, int> ruleBuilder)
+        => ruleBuilder
+            .GreaterThan(0).WithMessage("MemberId must be greater than 0!");       
+            
+    public static IRuleBuilderOptions<T, int> ValidSessionDuration<T>(this IRuleBuilder<T, int> ruleBuilder)
+        => ruleBuilder
+            .Must( duration => new[] { 30, 45, 60, 90}.Contains(duration))
+            .WithMessage("Session duration must be 30, 45, 60 or 90 minutes!");
+            
+    public static IRuleBuilderOptions<T, string> ValidFocusArea<T>(this IRuleBuilder<T, string> ruleBuilder)
+        => ruleBuilder
+            .NotEmpty().WithMessage("Focus Area cannot be empty!")
+            .Length(3, 100)
+            .WithMessage("FocusArea name length must be between 3 - 100 characters!");
+            
+    public static IRuleBuilderOptions<T, DateTime> ValidScheduleDate<T>(this IRuleBuilder<T, DateTime> ruleBuilder)
+        => ruleBuilder
+            .NotEmpty()
+            .WithMessage("Schedule date cannot be empty!")
+            .GreaterThan(x => DateTime.UtcNow)
+            .WithMessage("Schedule date must be in the future!");
 }

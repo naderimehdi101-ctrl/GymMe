@@ -1,6 +1,10 @@
 namespace GymMe.Features.Members.UpdateMember;
 
-public sealed record UpdateMemberRequest(string Name, int Age, int GymPlanId, Guid Version);
+public sealed record UpdateMemberRequest(
+    string Name, 
+    DateOnly DateOfBirth, 
+    int GymPlanId, 
+    Guid Version);
 
 public class UpdateMemberHandler(AppDbContext db)
 {
@@ -20,7 +24,7 @@ public class UpdateMemberHandler(AppDbContext db)
         db.Entry(foundMember).Property(x => x.Version).OriginalValue = request.Version;    
 
         foundMember.Name = request.Name;
-        foundMember.Age = request.Age;
+        foundMember.DateOfBirth = request.DateOfBirth;
         foundMember.GymPlanId = request.GymPlanId;
         foundMember.Version = Guid.NewGuid();
 

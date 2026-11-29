@@ -6,6 +6,7 @@ public static class CacheTags
     public const string Plans = "plans";
     public const string Members = "members";
     public const string Memberships = "memberships";
+    public const string TrainingSessions = "training-sessions";
 }
 
 public static class OutputCacheStoreExtensions

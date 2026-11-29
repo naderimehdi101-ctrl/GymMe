@@ -6,8 +6,5 @@ public sealed class UpdateMemberValidator : AbstractValidator<UpdateMemberReques
     {
         RuleFor(x => x.Name)
             .ValidPersonName();
-
-        RuleFor(x => x.Age)
-            .ValidMemberAge();
     }
 }

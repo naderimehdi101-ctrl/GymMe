@@ -8,7 +8,7 @@ public sealed record RegisterAndCreateMemberRequest(
     string Email,
     string Password,
     string Name,
-    int Age,
+    DateOnly DateOfBirth,
     int GymPlanId
     );
 
@@ -54,7 +54,7 @@ public class RegisterAndCreateMemberHandler(AppDbContext db, IPasswordHasher<Use
             var member = new Member
             {
                 Name = request.Name,
-                Age = request.Age,
+                DateOfBirth = request.DateOfBirth,
                 GymPlanId = request.GymPlanId,
                 UserId = user.Id
             };

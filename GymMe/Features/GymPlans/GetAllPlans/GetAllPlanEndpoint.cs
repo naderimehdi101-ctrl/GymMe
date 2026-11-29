@@ -8,12 +8,11 @@ public static class GetAllPlansEndpoint
         app.MapGet("/plans", async
         (
             GetAllPlansHandler handler,
-            CancellationToken ct,
-            int? lastId = null, 
-            int pageSize = 20
+            [AsParameters] PaginationQuery query,
+            CancellationToken ct
             ) =>
         {
-            var result = await handler.HandleAsync(lastId, pageSize, ct);
+            var result = await handler.HandleAsync(query, ct);
             if(result.IsFailed)
                 return result.ToProblemDetails();
                 

@@ -33,6 +33,8 @@ public sealed class RateLimitOptions
     };
 
     [Required]
+    /*Tells .Net DataAnnotation validator to step inside
+     in nested objtect and validate them too!*/
     [ValidateObjectMembers]
     public PolicySettings ApiStandard { get; init; } = new()
     {

@@ -13,9 +13,6 @@ public sealed class RegisterAndCreateMemberValidator : AbstractValidator<Registe
         RuleFor(x => x.Name)
             .ValidPersonName();
 
-        RuleFor(x => x.Age)
-            .ValidMemberAge();
-
         RuleFor(x => x.GymPlanId)
             .ValidPlanId();
     }
