@@ -28,5 +28,9 @@
     <Content Update="appsettings.Development.json" CopyToOutputDirectory="Never" />
     <PackageReference Include="FluentResults" Version="4.0.0" />
     <Compile Remove="Features/TrainingSessions/TrainingSessionHandler.cs" />
+    <Compile Remove="Extensions/RateLimitingExtensions.cs" />
+    <Compile Remove="Extensions/SwaggerExtensions.cs" />
+    <Compile Remove="Helper/Pagination.cs" />
+    <Compile Remove="Helper/PaginationQuery.cs" />
   </ItemGroup>
 </Project>

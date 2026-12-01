@@ -1,6 +1,4 @@
 
-using Microsoft.AspNetCore.Diagnostics;
-
 namespace GymMe.GlobalExceptionHandler;
 
 public class GlobalExceptionHandler : IExceptionHandler
@@ -12,7 +10,10 @@ public class GlobalExceptionHandler : IExceptionHandler
         _logger = logger;
     }
     
-    public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
+    public async ValueTask<Boolean> TryHandleAsync(
+        HttpContext httpContext, 
+        Exception exception, 
+        CancellationToken cancellationToken)
     {
         _logger.LogError(exception, "Failed with {ExceptionType}", exception.GetType().Name);
         
