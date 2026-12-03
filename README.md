@@ -102,12 +102,14 @@ GymMe (Solution)
 ## ✨ Core Features
 
 
-* **Authentication & Authorization:** Secure member and trainer registration, atomic member-plus-account onboarding (`RegisterAndCreateMember`), login, and JWT token issuance with role-based access control (`Admin`, `Trainer`, `Member`).
+* **Authentication, Seeding & Authorization:** Automatic startup seeding for the default `Admin` account (`SeedDatabaseAsync`), secure member and trainer registration, atomic member-plus-account onboarding (`RegisterAndCreateMember`), login, and JWT token issuance with role-based access control (`Admin`, `Trainer`, `Member`).
 * **Gym Plans:** Full CRUD operations for membership plans with safety rules preventing deletion of active plans and transactional bulk plan migration (`Migrate&DeletePlan`).
-* **Member Management:** Complete member operations with integrated age and naming validation, cursor-based pagination, and optimistic concurrency control.
-* **Memberships:** Creation and tracking for active membership statuses and durations (`1`, `3`, `6`, or `12` months) while preventing overlapping active memberships.
-* **Rate Limiting & Performance:** Configurable endpoint rate limiting (`AuthStrictPolicy` fixed window for login, `ApiStandardPolicy` sliding window for read endpoints) partitioned by User ID or IP, alongside 30-second output caching on read endpoints.
-* **Resilience & Error Handling:** Centralized exception handling returning standardized RFC `ProblemDetails` responses and `FluentValidation` endpoint filters.
+* **Member Management & Self-Service Profile:** Complete member CRUD operations with integrated age and naming validation, cursor-based pagination, optimistic concurrency control (`[ConcurrencyCheck]`), and a self-service member profile endpoint (`GET /members/me`).
+* **Memberships:** Full CRUD management for member subscriptions across fixed durations (`1`, `3`, `6`, or `12` months), active status tracking, and overlap protection preventing concurrent active memberships.
+* **Training Sessions:** Trainer-authenticated session scheduling (`POST /session`) with automatic trainer ID resolution from JWT claims, active-membership verification, and time-window overlap detection for both trainers and members.
+* **Rate Limiting & Caching:** Configurable endpoint rate limiting (`AuthStrictPolicy` fixed window for login, `ApiStandardPolicy` sliding window for read endpoints) partitioned by User ID or IP, paired with 30-second tag-based output caching and automatic cache invalidation on writes.
+* **Resilience & Error Handling:** Centralized exception handling returning standardized RFC `ProblemDetails` responses alongside `FluentValidation` endpoint filters and reusable validation rules.
+
 
 ---
 
