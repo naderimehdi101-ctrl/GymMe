@@ -11,7 +11,7 @@
     <ApplicationId>com.companyname.gymme</ApplicationId>
     <ApplicationTitle>GymMe</ApplicationTitle>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
-    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationVersion>1.0.0</ApplicationVersion>
     <RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
   </PropertyGroup>
   <ItemGroup>
