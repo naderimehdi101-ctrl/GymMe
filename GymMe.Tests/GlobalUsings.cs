@@ -8,6 +8,8 @@ global using System.Text;
 global using FluentResults;
 global using FluentValidation;
 global using Xunit;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.Data.Sqlite;
 
 // GymMe Core & Infrastructure
 global using GymMe;

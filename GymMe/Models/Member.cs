@@ -5,9 +5,9 @@ public class Member
 {
     public int Id { get; set; }
 
-    public string Name { get; set; } = string.Empty;
+    public required string Name { get; set; } = string.Empty;
 
-    public DateOnly DateOfBirth { get; set; }
+    public required DateOnly DateOfBirth { get; set; }
 
     public int Age => CalculateAge(DateOfBirth);
 
@@ -20,7 +20,7 @@ public class Member
         return age;
     }
 
-    public int GymPlanId { get; set; }
+    public required int GymPlanId { get; set; }
 
     public GymPlan GymPlan { get; set; } = null!;
 

@@ -7,7 +7,7 @@
     <OutputType>Exe</OutputType>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <LangVersion>latest</LangVersion>
+    <LangVersion></LangVersion>
     <ApplicationId>com.companyname.gymme</ApplicationId>
     <ApplicationTitle>GymMe</ApplicationTitle>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
@@ -32,5 +32,7 @@
     <Compile Remove="Extensions/SwaggerExtensions.cs" />
     <Compile Remove="Helper/Pagination.cs" />
     <Compile Remove="Helper/PaginationQuery.cs" />
+    <Compile Remove="Directory.Build.props" />
+    <Compile Remove="Directory.Build.props.json" />
   </ItemGroup>
 </Project>
