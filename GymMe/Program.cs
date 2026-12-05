@@ -1,6 +1,12 @@
 // P R O G R A M . C S //
 
+using GymMe.Features.HealthChecks;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddHealthChecks().AddDbContextCheck<AppDbContext>(
+        name: "database",
+        tags: ["ready"]);
 
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite("Data Source=GymMe.db"));
 builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
@@ -32,6 +38,8 @@ app.UseSwaggerAndSwaggerUI();
 app.UseAuthentication();
 app.UseRateLimiter();
 app.UseAuthorization();
+
+app.MapHealthCheckEndpoint();
 
 app.MapAppEndpoints();
 

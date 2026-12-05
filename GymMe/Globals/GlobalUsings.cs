@@ -17,6 +17,8 @@ global using Microsoft.EntityFrameworkCore;
 global using Microsoft.Extensions.Options;
 global using Microsoft.IdentityModel.Tokens;
 global using Microsoft.OpenApi;
+global using Microsoft.Extensions.Diagnostics.HealthChecks;
+global using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
 // Third-Party Packages
 global using FluentResults;
