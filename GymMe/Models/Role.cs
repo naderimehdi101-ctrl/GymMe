@@ -1,5 +1,5 @@
 
-namespace GymMe.Model;
+namespace GymMe.Models;
 
 public enum Role
 {

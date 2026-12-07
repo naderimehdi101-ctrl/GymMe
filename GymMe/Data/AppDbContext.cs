@@ -8,6 +8,7 @@ public class AppDbContext : DbContext
     public DbSet<Membership> Memberships { get; set; } = null!;
     public DbSet<User> Users { get; set; } = null!;
     public DbSet<TrainingSession> TrainingSessions { get; set; } = null!;
+    public DbSet<IdempotencyRecord> IdempotencyRecords { get; set; } = null!;
 
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {
@@ -22,11 +23,13 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
         
+        // Member
         modelBuilder.Entity<Member>()
             .HasOne(x => x.GymPlan)
             .WithMany()
             .HasForeignKey(x => x.GymPlanId)
             .OnDelete(DeleteBehavior.Restrict);
+        // Membership
         modelBuilder.Entity<Membership>()
             .HasOne(x => x.Member)
             .WithMany()
@@ -37,12 +40,14 @@ public class AppDbContext : DbContext
             .WithMany()
             .HasForeignKey(x => x.GymPlanId)
             .OnDelete(DeleteBehavior.Restrict);
+        //User
         modelBuilder.Entity<User>()
             .HasIndex(x => x.Email)
             .IsUnique();
         modelBuilder.Entity<User>()
             .Property(x => x.Role)
             .HasConversion<string>();
+        //Training session
         modelBuilder.Entity<TrainingSession>()
             .HasOne(x => x.Trainer)
             .WithMany()
@@ -55,6 +60,12 @@ public class AppDbContext : DbContext
             .HasOne(x => x.Member)
             .WithMany()
             .HasForeignKey(x => x.MemberId)
-            .OnDelete(DeleteBehavior.Restrict);    
+            .OnDelete(DeleteBehavior.Restrict);  
+        //Idempotency records
+        modelBuilder.Entity<IdempotencyRecord>()
+            .HasIndex(x => new { x.Key, x.UserId })
+            .IsUnique();
+        modelBuilder.Entity<IdempotencyRecord>()
+            .HasIndex(x => x.ExpiresAt);  
     } 
 }

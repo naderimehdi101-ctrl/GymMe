@@ -1,7 +1,7 @@
 
 using System.ComponentModel.DataAnnotations;
 
-namespace GymMe.Model;
+namespace GymMe.Models;
 
 public class GymPlan
 {

@@ -18,7 +18,7 @@ global using GymMe.Extensions;
 global using GymMe.GlobalExceptionHandler;
 global using GymMe.GlobalValidator;
 global using GymMe.Helpers;
-global using GymMe.Model;
+global using GymMe.Models;
 global using GymMe.RateLimiting;
 
 // Features: Accounts
