@@ -1,39 +1,54 @@
 namespace GymMe.Features.HealthChecks;
 
-public static class HealthChecks
+public sealed class DatabaseHealthChecks(AppDbContext db) : IHealthCheck
 {
-    public static void CheckHealth(this IEndpointRouteBuilder app)
+    public async Task<HealthCheckResult> CheckHealthAsync(
+        HealthCheckContext healthCheckContext,
+        CancellationToken ct = default)
     {
-        app.MapHealthChecks("/health/live", new HealthCheckOptions
-        {
-            Predicate = _ => false
-        }).WithTags("Health Checks");
+        var canConnect = await db.Database.CanConnectAsync(ct);
 
-        app.MapHealthChecks("/health/ready", new HealthCheckOptions
-        {
-            Predicate = check => check.Tags.Contains("ready")
-        }).WithTags("Health Checks");
+        return canConnect
+            ? HealthCheckResult.Healthy()
+            : HealthCheckResult.Unhealthy("Cannot connect to GymMe SQLite database.");
     }
 }
 
-public static class HealthChecksEndpoint
+public static class HealthEndpoints
 {
-    public static void MapHealthCheckEndpoint(this IEndpointRouteBuilder app)
+    public static WebApplicationBuilder AddGymMeHealthChecks(this WebApplicationBuilder builder)
+    {
+        builder.Services.AddHealthChecks()
+            .AddCheck<DatabaseHealthChecks>(
+                name: "database",
+                tags: ["ready"]);
+
+        return builder;
+    }
+
+    public static WebApplication MapHealthEndpoints(this WebApplication app)
     {
         app.MapGet("/health/live", async (HealthCheckService healthCheckService) =>
         {
-        var report = await healthCheckService.CheckHealthAsync(_ => false);
-        return report.Status == HealthStatus.Healthy
-             ? Results.Ok(new { status = report.Status.ToString() })
-            : Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
-        }).WithTags("Health");
+            var report = await healthCheckService.CheckHealthAsync(_ => false);
 
-        app.MapGet("/health/ready", async (HealthCheckService healthCheckService) =>
-        {
-             var report = await healthCheckService.CheckHealthAsync(check => check.Tags.Contains("ready"));
             return report.Status == HealthStatus.Healthy
                 ? Results.Ok(new { status = report.Status.ToString() })
                 : Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
-        }).WithTags("Health");
+        })
+        .WithTags("Health");
+
+        app.MapGet("/health/ready", async (HealthCheckService healthCheckService) =>
+        {
+            var report = await healthCheckService.CheckHealthAsync(
+                check => check.Tags.Contains("ready"));
+
+            return report.Status == HealthStatus.Healthy
+                ? Results.Ok(new { status = report.Status.ToString() })
+                : Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
+        })
+        .WithTags("Health");
+
+        return app;
     }
 }

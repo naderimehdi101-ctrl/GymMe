@@ -48,6 +48,9 @@ global using GymMe.Features.GymPlans.GetPlan;
 global using GymMe.Features.GymPlans.MigrateAndDeletePlan;
 global using GymMe.Features.GymPlans.UpdatePlan;
 
+// Features: HealthChecks
+global using GymMe.Features.HealthChecks;
+
 // Features: Members
 global using GymMe.Features.Members.CreateMember;
 global using GymMe.Features.Members.DeleteMember;
