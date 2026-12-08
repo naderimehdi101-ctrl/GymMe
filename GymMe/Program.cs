@@ -7,11 +7,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.AddGymMeHealthChecks();
 
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite("Data Source=GymMe.db"));
+
 builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
 
 builder.Services.AddOutputCache();
-builder.Services.AddGymMeRateLimiting(builder.Configuration);
+builder.Services.AddRateLimiting(builder.Configuration);
 
 builder.AddApplicationServices();
 
@@ -45,5 +46,7 @@ app.MapHealthChecks("health", new HealthCheckOptions
 {
     ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
 });
+
+app.UseHttpsRedirection();
 
 app.Run();

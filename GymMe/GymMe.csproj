@@ -30,13 +30,16 @@
     <Compile Remove="Features/TrainingSessions/TrainingSessionHandler.cs" />
     <Compile Remove="Extensions/RateLimitingExtensions.cs" />
     <Compile Remove="Extensions/SwaggerExtensions.cs" />
-    <Compile Remove="Helper/Pagination.cs" />
-    <Compile Remove="Helper/PaginationQuery.cs" />
+    <Compile Remove="Helpers/Pagination.cs" />
+    <Compile Remove="Helpers/PaginationQuery.cs" />
     <Compile Remove="Directory.Build.props" />
     <Compile Remove="Directory.Build.props.json" />
     <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="11.0.0" />
     <Compile Remove="Extensions/DatabaseHealthCheckExtensiom.cs" />
     <PackageReference Include="AspNetCore.HealthChecks.UI.Client" Version="9.0.0" />
     <Compile Remove="Extensions/HealthCheckExtensions.cs" />
+    <Compile Remove="Extensions/AuthenticationExtension.cs" />
+    <Compile Remove="Extensions/AuthorizationExtension.cs" />
+    <Compile Remove="appSettings.Developement.json" />
   </ItemGroup>
 </Project>

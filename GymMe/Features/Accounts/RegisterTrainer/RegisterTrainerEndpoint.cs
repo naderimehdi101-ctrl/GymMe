@@ -16,6 +16,7 @@ public static class RegisterTrainerEndpoint
             return Results.Created($"/accounts/trainer/{result.Value.ID}", result.Value);
         })
         .AddEndpointFilter<ValidationFilter<RegisterTrainerRequest>>()
+        .AddEndpointFilter<IdempotencyFilter>()
         .RequireAuthorization("Admin")
         .WithTags("Accounts");
     }

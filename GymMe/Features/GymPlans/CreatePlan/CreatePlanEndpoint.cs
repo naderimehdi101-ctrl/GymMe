@@ -22,6 +22,7 @@ public static class CreatePlanEndpoint
         })
         .RequireAuthorization("Admin")
         .AddEndpointFilter<ValidationFilter<CreatePlanRequest>>()
+        .AddEndpointFilter<IdempotencyFilter>()
         .WithTags("GymPlans");
     }
 }

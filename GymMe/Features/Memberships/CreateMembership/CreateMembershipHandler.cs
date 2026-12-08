@@ -22,11 +22,11 @@ public class CreateMembershipHandler(AppDbContext db)
     {
         var startDate = DateOnly.FromDateTime(DateTime.UtcNow);
 
-        var member = await db.Members.FindAsync(request.MemberId);
+        var member = await db.Members.FindAsync([request.MemberId], ct);
         if (member is null)
             return Result.Fail<MembershipResponse>($"No Member found with that ID: {request.MemberId}!");
 
-        var plan = await db.Plans.FindAsync(request.GymPlanId);
+        var plan = await db.Plans.FindAsync([request.GymPlanId], ct);
         if (plan is null)
             return Result.Fail<MembershipResponse>($"No Plan found with that ID: {request.GymPlanId}!");
 
@@ -36,7 +36,7 @@ public class CreateMembershipHandler(AppDbContext db)
 
         member.Version = Guid.NewGuid();
 
-        var membership = new Model.Membership
+        var membership = new Membership
         {
             MemberId = request.MemberId,
             Member = member,

@@ -4,10 +4,14 @@ namespace GymMe.GlobalExceptionHandler;
 public class GlobalExceptionHandler : IExceptionHandler
 {
     private readonly ILogger<GlobalExceptionHandler> _logger;
+    private readonly IHostEnvironment _environment;
     
-    public GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger)
+    public GlobalExceptionHandler(
+        ILogger<GlobalExceptionHandler> logger,
+        IHostEnvironment environment)
     {
         _logger = logger;
+        _environment = environment;
     }
     
     public async ValueTask<Boolean> TryHandleAsync(
@@ -30,7 +34,9 @@ public class GlobalExceptionHandler : IExceptionHandler
         {
             Status = statusCode,
             Title = title,
-            Detail = exception.Message,
+            Detail = statusCode == StatusCodes.Status500InternalServerError
+                 && !_environment.IsDevelopment() ?
+                 "An unexpected error occured!" : exception.Message,
             Instance = httpContext.Request.Path
         };
         

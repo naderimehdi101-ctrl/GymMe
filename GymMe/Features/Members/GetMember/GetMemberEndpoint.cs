@@ -17,6 +17,7 @@ public static class GetMemberEndpoint
                 
             return Results.Ok(result.Value);
         })
+        .RequireAuthorization("Admin")
         .CacheOutput(x => x.Expire(TimeSpan.FromSeconds(30)).Tag(CacheTags.Members))
         .RequireRateLimiting(RateLimitingPolicies.ApiStandard)
         .WithTags("Members");

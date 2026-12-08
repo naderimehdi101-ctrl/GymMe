@@ -23,6 +23,7 @@ public static class RegisterAndCreateMemberEndpoint
             return Results.Created($"/accounts/member/{result.Value.MemberId}", result.Value);
         })
         .AddEndpointFilter<ValidationFilter<RegisterAndCreateMemberRequest>>()
+        .AddEndpointFilter<IdempotencyFilter>()
         .RequireAuthorization("Admin")
         .WithTags("Accounts");
     }

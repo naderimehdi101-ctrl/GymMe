@@ -17,9 +17,9 @@ public static class GetMembershipEndpoint
                 
             return Results.Ok(result.Value);
         })
+        .RequireAuthorization("Admin")
         .CacheOutput(x => x.Expire(TimeSpan.FromSeconds(30)).Tag(CacheTags.Memberships))
         .RequireRateLimiting(RateLimitingPolicies.ApiStandard)
-        .RequireAuthorization()
         .WithTags("Memberships");
     }
 }

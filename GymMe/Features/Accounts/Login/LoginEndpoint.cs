@@ -1,4 +1,4 @@
-using GymMe.RateLimiting;
+
 using Microsoft.AspNetCore.RateLimiting;
 
 namespace GymMe.Features.Accounts.Login;

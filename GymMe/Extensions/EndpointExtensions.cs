@@ -1,4 +1,6 @@
 
+using GymMe.Features.Memberships.GetAllMembership;
+
 namespace GymMe.Extensions;
 
 public static class EndpointExtensions
@@ -29,6 +31,7 @@ public static class EndpointExtensions
         app.MapCreateMembershipEndpoint();
         app.MapDeleteMembershipEndpoint();
         app.MapGetMembershipEndpoint();
+        app.MapGetAllMembershipEndpoint();
         app.MapUpdateMembershipEndpoint();
         
         // Training Sessions Endpoints

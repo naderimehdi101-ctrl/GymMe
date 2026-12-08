@@ -24,6 +24,7 @@ public static class CreateMembershipEndpoint
         })
         .RequireAuthorization("Admin")
         .AddEndpointFilter<ValidationFilter<CreateMembershipRequest>>()
+        .AddEndpointFilter<IdempotencyFilter>()
         .WithTags("Memberships");
     }
 }

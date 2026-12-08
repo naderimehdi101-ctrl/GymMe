@@ -6,7 +6,7 @@ public class DeleteMembershipHandler(AppDbContext db)
         int id,
         CancellationToken ct = default)
     {
-        var foundMembership = await db.Memberships.FindAsync(id, ct);
+        var foundMembership = await db.Memberships.FindAsync([id], ct);
         if (foundMembership is null)
             return Result.Fail($"No Membership found with that ID: {id}!");
 

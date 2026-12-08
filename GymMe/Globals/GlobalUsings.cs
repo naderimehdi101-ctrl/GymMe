@@ -30,9 +30,10 @@ global using GymMe.Data;
 global using GymMe.Extensions;
 global using GymMe.GlobalExceptionHandler;
 global using GymMe.GlobalValidator;
+global using GymMe.GlobalIdempotencyFilter;
 global using GymMe.Helpers;
 global using GymMe.Models;
-global using GymMe.RateLimiting;
+global using GymMe.Infrastructures;
 
 // Features: Accounts
 global using GymMe.Features.Accounts.Login;

@@ -2,7 +2,7 @@
 using RequiredAttribute = 
 System.ComponentModel.DataAnnotations.RequiredAttribute;
 
-namespace GymMe.RateLimiting;
+namespace GymMe.Infrastructures;
 
 public sealed class PolicySettings
 {
@@ -68,7 +68,7 @@ internal static class RateLimitPartitionKey
 
 public static class RateLimitingExtension
 {
-    public static IServiceCollection AddGymMeRateLimiting(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddRateLimiting(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddOptionsWithValidateOnStart<RateLimitOptions>()
         .BindConfiguration(RateLimitOptions.SectionName)

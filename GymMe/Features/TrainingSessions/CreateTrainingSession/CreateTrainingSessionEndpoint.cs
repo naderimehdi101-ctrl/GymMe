@@ -27,6 +27,7 @@ public static class CreateTrainingSessionEndpoint
         })
         .RequireAuthorization("Trainer")
         .AddEndpointFilter<ValidationFilter<TrainingSessionRequest>>()
+        .AddEndpointFilter<IdempotencyFilter>()
         .WithTags("Sessions");
     }
 }

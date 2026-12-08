@@ -1,5 +1,5 @@
 
-namespace GymMe.Extensions;
+namespace GymMe.Infrastructures;
 
 public static class SwaggerExtensions
 {

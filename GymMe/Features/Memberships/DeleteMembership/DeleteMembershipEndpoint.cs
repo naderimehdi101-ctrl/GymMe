@@ -7,7 +7,7 @@ public static class DeleteMembershipEndpoint
         app.MapDelete("/membership/{id:int}", async 
         (
             int id, 
-            DeleteMemberHandler handler,
+            DeleteMembershipHandler handler,
             IOutputCacheStore cache,
             CancellationToken ct 
             ) =>
