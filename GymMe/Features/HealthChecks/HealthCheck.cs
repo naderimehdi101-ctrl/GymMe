@@ -16,7 +16,7 @@ public sealed class DatabaseHealthChecks(AppDbContext db) : IHealthCheck
 
 public static class HealthEndpoints
 {
-    public static WebApplicationBuilder AddGymMeHealthChecks(this WebApplicationBuilder builder)
+    public static WebApplicationBuilder AddHealthChecks(this WebApplicationBuilder builder)
     {
         builder.Services.AddHealthChecks()
             .AddCheck<DatabaseHealthChecks>(

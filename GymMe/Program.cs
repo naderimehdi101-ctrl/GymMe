@@ -4,7 +4,7 @@ using HealthChecks.UI.Client;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.AddGymMeHealthChecks();
+builder.AddHealthChecks();
 
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite("Data Source=GymMe.db"));
 
@@ -38,9 +38,9 @@ app.UseAuthentication();
 app.UseRateLimiter();
 app.UseAuthorization();
 
-app.MapHealthEndpoints();
-
 app.MapAppEndpoints();
+
+app.MapHealthEndpoints();
 
 app.MapHealthChecks("health", new HealthCheckOptions
 {
