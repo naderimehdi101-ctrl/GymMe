@@ -1,6 +1,5 @@
-// P R O G R A M . C S //
 
-using HealthChecks.UI.Client;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +9,8 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite("Data S
 
 builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
+
+builder.Services.AddHostedService<IdempotencyCleanupService>();
 
 builder.Services.AddOutputCache();
 builder.Services.AddRateLimiting(builder.Configuration);

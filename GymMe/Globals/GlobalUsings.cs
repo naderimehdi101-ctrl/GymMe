@@ -23,6 +23,7 @@ global using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 // Third-Party Packages
 global using FluentResults;
 global using FluentValidation;
+global using HealthChecks.UI.Client;
 
 // GymMe Core & Infrastructure
 global using GymMe;
@@ -34,6 +35,7 @@ global using GymMe.GlobalIdempotencyFilter;
 global using GymMe.Helpers;
 global using GymMe.Models;
 global using GymMe.Infrastructures;
+global using GymMe.BackgroundServices;
 
 // Features: Accounts
 global using GymMe.Features.Accounts.Login;
