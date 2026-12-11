@@ -11,6 +11,8 @@ builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
 
 builder.Services.AddHostedService<IdempotencyCleanupService>();
+builder.Services.AddHostedService<MembershipExpirationService>();
+builder.Services.AddHostedService<TrainingSessionCompletionService>();
 
 builder.Services.AddOutputCache();
 builder.Services.AddRateLimiting(builder.Configuration);

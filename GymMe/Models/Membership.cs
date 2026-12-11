@@ -16,4 +16,12 @@ public class Membership
 
     public required int DurationMonths { get; set; }
     public bool IsActive => EndDate >= DateOnly.FromDateTime(DateTime.UtcNow);
+    
+    public MembershipStatus Status { get; set; }
+}
+
+public enum MembershipStatus
+{
+    Active,
+    Expired
 }
