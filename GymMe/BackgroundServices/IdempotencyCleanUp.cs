@@ -26,7 +26,7 @@ public class IdempotencyCleanupService(
         }
     }
 
-    private async Task CleanupExpiredRecordsAsync(CancellationToken stoppingToken)
+    public async Task CleanupExpiredRecordsAsync(CancellationToken stoppingToken)
     {
         try
         {
@@ -36,7 +36,7 @@ public class IdempotencyCleanupService(
             var cutoff = DateTime.UtcNow - _retentionPeriod;
 
             var deletedCount = await dbContext.IdempotencyRecords
-                .Where(r => r.CreatedAt < cutoff)
+                .Where(r => r.ExpiresAt < cutoff)
                 .ExecuteDeleteAsync(stoppingToken);
 
             if (deletedCount > 0)

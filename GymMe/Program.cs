@@ -33,6 +33,8 @@ await app.SeedDatabaseAsync();
 
 app.UseExceptionHandler();
 
+app.UseHttpsRedirection();
+
 app.UseOutputCache();
 
 app.UseSwaggerAndSwaggerUI();
@@ -49,7 +51,5 @@ app.MapHealthChecks("health", new HealthCheckOptions
 {
     ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
 });
-
-app.UseHttpsRedirection();
 
 app.Run();

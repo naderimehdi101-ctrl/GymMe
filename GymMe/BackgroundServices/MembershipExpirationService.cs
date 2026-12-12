@@ -35,7 +35,7 @@ public class MembershipExpirationService(
             await using var scope = scopeFactory.CreateAsyncScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-            var now = DateTime.UtcNow;
+            var now = DateOnly.FromDateTime(DateTime.UtcNow);
 
             var expiredCount = await dbContext.Memberships
                 .Where(m => m.Status == MembershipStatus.Active && m.EndDate < now)

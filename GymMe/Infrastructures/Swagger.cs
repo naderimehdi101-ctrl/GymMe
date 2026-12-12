@@ -30,22 +30,40 @@ public static class SwaggerExtensions
     {
         app.UseSwagger();
         app.UseSwaggerUI(options =>
-        {
-            options.UseResponseInterceptor(@"(httpResponse) => {
-            const isSuccessfulLogin =
-                httpResponse.url.endsWith('/accounts/login') &&
-                httpResponse.status === 200;
+            {
+                // Automatically attach a random idempotency-key to mutating requests
+                options.UseRequestInterceptor(@"(request) => {
+                const method = (request.method || '').toUpperCase();
+                    const isMutating = method === 'POST' || method === 'PUT' || method === 'PATCH';
 
-            if (isSuccessfulLogin) {
-                const loginResponseBody = JSON.parse(httpResponse.text);
-
-                if (loginResponseBody.token) {
-                    window.ui.preauthorizeApiKey('Bearer', loginResponseBody.token);
+                    if (isMutating) {
+                        request.headers = request.headers || {};
+                    if (!request.headers['idempotency-key']) {
+                        request.headers['idempotency-key'] =
+                (window.crypto && crypto.randomUUID)
+                    ? crypto.randomUUID()
+                    : Date.now().toString() + '-' + Math.random().toString(36).slice(2);
+                    }
                 }
-            }
-            return httpResponse;
-        }");
-        });
+                    return request;
+}");
+
+
+                options.UseResponseInterceptor(@"(httpResponse) => {
+                const isSuccessfulLogin =
+                    httpResponse.url.endsWith('/accounts/login') &&
+                    httpResponse.status === 200;
+
+                if (isSuccessfulLogin) {
+                    const loginResponseBody = JSON.parse(httpResponse.text);
+
+                    if (loginResponseBody.token) {
+                        window.ui.preauthorizeApiKey('Bearer', loginResponseBody.token);
+                    }
+                }
+                return httpResponse;
+            }");
+            });
 
         return app;
     }

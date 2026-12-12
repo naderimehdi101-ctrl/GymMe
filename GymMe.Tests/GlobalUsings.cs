@@ -22,6 +22,7 @@ global using GymMe.GlobalValidator;
 global using GymMe.Helpers;
 global using GymMe.Infrastructures;
 global using GymMe.Models;
+global using GymMe.BackgroundServices;
 
 // GymMe.Features: Accounts
 global using GymMe.Features.Accounts.Login;

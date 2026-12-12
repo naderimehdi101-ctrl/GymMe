@@ -20,9 +20,9 @@ public static class CreatePlanEndpoint
                 
             return Results.Created($"/plans/{result.Value.Id}", result.Value);
         })
-        .RequireAuthorization("Admin")
         .AddEndpointFilter<ValidationFilter<CreatePlanRequest>>()
         .AddEndpointFilter<IdempotencyFilter>()
+        .RequireAuthorization("Admin")
         .WithTags("GymPlans");
     }
 }
