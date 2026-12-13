@@ -109,15 +109,20 @@ GYMME (Solution)
 
 ## 🚀 Tech Stack
 
-* **Framework:** .NET (Minimal APIs)
-* **API Documentation:** Swagger / OpenAPI (Swashbuckle) with JWT Bearer UI Auto-Authorization
-* **Database & ORM:** SQLite + Entity Framework Core (with `ExecuteUpdateAsync` & Explicit Transactions)
-* **Validation:** FluentValidation + Custom `IEndpointFilter` (`ValidationFilter<T>`)
+
+* **Framework:** .NET 11 (Minimal APIs)
+* **API Documentation:** Swagger / OpenAPI (Swashbuckle) with JWT Bearer UI Auto-Authorization & Auto `Idempotency-Key` Request Interceptor
+* **Database & ORM:** SQLite + Entity Framework Core (with `ExecuteUpdateAsync`, `ExecuteDeleteAsync`, & Explicit Transactions)
+* **Validation:** FluentValidation + Custom `IEndpointFilter` (`ValidationFilter<T>`) + Options DataAnnotations Validation (`ValidateDataAnnotations`)
 * **Error Handling & Result Pattern:** FluentResults + Centralized `IExceptionHandler` (`ProblemDetails`)
 * **Authentication & Authorization:** JWT Bearer Authentication, Role-Based Authorization Policies (`Admin`, `Trainer`, `Member`), & ASP.NET Core Identity Password Hashing
-* **Caching & Rate Limiting:** ASP.NET Core Output Caching (`CacheOutput`) & Built-in Rate Limiter Middleware (`FixedWindow` & `SlidingWindow` policies partitioned by User ID / IP)
+* **Idempotency & Resilience:** Custom `IEndpointFilter` (`IdempotencyFilter`) with SHA-256 Request Hashing & 24-Hour TTL Deduplication
+* **Background Processing:** Hosted `BackgroundService` Workers with `PeriodicTimer` & `IServiceScopeFactory` (`IdempotencyCleanupService`, `MembershipExpirationService`, `TrainingSessionCompletionService`)
+* **Health Checks:** ASP.NET Core Health Checks (`/health`, `/health/live`, `/health/ready`) with SQLite Connectivity Checks & HealthChecks UI Response Writer
+* **Caching & Rate Limiting:** ASP.NET Core Output Caching (`CacheOutput` with Tag Eviction) & Built-in Rate Limiter Middleware (`FixedWindow` & `SlidingWindow` policies partitioned by User ID / IP)
 * **Pagination:** Custom Keyset / Cursor-Based Pagination (`ToCursorPageAsync`)
 * **Optimistic Concurrency Control:** `[ConcurrencyCheck]` Version Tokens
+* **Testing & Tooling:** xUnit + In-Memory SQLite (`DataSource=:memory:`) + CSharpier Code Formatting
 * **Architecture:** Vertical Slice Architecture (Feature-First)
 
 
