@@ -8,18 +8,17 @@ A modern backend API for gym management built with **.NET Core Minimal APIs**, *
 
 ```text
 
-GymMe (Solution)
+GYMME (Solution)
 ├── GymMe (Project)
-│   ├── Data/
+│   ├── BackgroundServices/
+│   │   ├── IdempotencyCleanUp.cs
+│   │   ├── MembershipExpirationService.cs
+│   │   └── TrainingSessionCompletionService.cs
+│   ├── Database/
 │   │   └── AppDbContext.cs
 │   ├── Extensions/
-│   │   ├── AuthenticationExtension.cs
-│   │   ├── AuthorizationExtension.cs
-│   │   ├── DatabaseSeedExtension.cs
 │   │   ├── EndpointExtensions.cs
-│   │   ├── RateLimitingExtensions.cs
 │   │   ├── ServiceExtensions.cs
-│   │   ├── SwaggerExtensions.cs
 │   │   └── ValidationExtensions.cs
 │   ├── Features/
 │   │   ├── Accounts/
@@ -31,8 +30,10 @@ GymMe (Solution)
 │   │   │   ├── DeletePlan/
 │   │   │   ├── GetAllPlans/
 │   │   │   ├── GetPlan/
-│   │   │   ├── Migrate&DeletePlan/
+│   │   │   ├── MigrateAndDeletePlan/
 │   │   │   └── UpdatePlan/
+│   │   ├── HealthChecks/
+│   │   │   └── HealthCheck.cs
 │   │   ├── Members/
 │   │   │   ├── CreateMember/
 │   │   │   ├── DeleteMember/
@@ -48,32 +49,55 @@ GymMe (Solution)
 │   │   ├── MyProfile/
 │   │   │   └── GetMyProfile/
 │   │   └── TrainingSessions/
-│   │       ├── CreateTrainingSession
+│   │       └── CreateTrainingSession/
 │   ├── Globals/
 │   │   ├── GlobalExceptionHandler.cs
+│   │   ├── GlobalIdempotencyFilter.cs
 │   │   ├── GlobalUsings.cs
 │   │   └── GlobalValidationFilter.cs
-│   ├── Helper/
+│   ├── Helpers/
 │   │   ├── CacheTags.cs
 │   │   ├── FluentResults.cs
-│   │   ├── Pagination.cs
-│   │   └── PaginationQuery.cs
+│   │   └── PaginationHelper.cs
+│   ├── Infrastructures/
+│   │   ├── AuthAndAuthZ.cs
+│   │   ├── DatabaseSeed.cs
+│   │   ├── RateLimiting.cs
+│   │   └── Swagger.cs
 │   ├── Models/
 │   │   ├── GymPlan.cs
+│   │   ├── IdempotencyRecord.cs
 │   │   ├── Member.cs
 │   │   ├── Membership.cs
 │   │   ├── Role.cs
 │   │   ├── TrainingSession.cs
 │   │   └── User.cs
-│   ├── Others/
-│   │   └── launchSettings.json
 │   ├── Properties/
 │   │   └── launchSettings.json
 │   ├── appsettings.json
+│   ├── appsettings.Development.json
 │   ├── GymMe.csproj
 │   └── Program.cs
+├── GymMe.Tests (Project)
+│   ├── BackgroundServices/
+│   │   └── IdempotencyCleanUpServiceTests.cs
+│   ├── Extensions/
+│   │   └── ValidationExtension.Tests.cs
+│   ├── Features/
+│   │   └── GymPlan/
+│   │       └── CreatePlanHandlerTest.cs
+│   ├── Helpers/
+│   │   ├── PaginationHelperTests.cs
+│   │   └── TestDbHelper.cs
+│   ├── Models/
+│   │   ├── MemberTests.cs
+│   │   └── MembershipTests.cs
+│   ├── GlobalUsings.cs
+│   └── GymMe.Tests.csproj
+├── dotnet-tools.json
 ├── GymMe.slnx
 └── README.md
+
 
 
 
