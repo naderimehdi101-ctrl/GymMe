@@ -33,10 +33,15 @@ public static class EndpointExtensions
         app.MapGetMembershipEndpoint();
         app.MapGetAllMembershipEndpoint();
         app.MapUpdateMembershipEndpoint();
-        
+
         // Training Sessions Endpoints
         app.MapCreateTrainingSessionEndpoint();
-        
+        app.MapGetTrainingSessionEndpoint();
+        app.MapGetAllTrainingSessionEndpoint();
+        app.MapDeleteTrainingSessionEndpoint();
+        app.MapUpdateTrainingSessionEndpoint();
+
+
         // My Profile Endpoints
         app.MapGetMyProfileEndpoint();
 
