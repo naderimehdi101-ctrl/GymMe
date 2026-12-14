@@ -8,18 +8,17 @@ A modern backend API for gym management built with **.NET Core Minimal APIs**, *
 
 ```text
 
-GymMe (Solution)
+GYMME (Solution)
 ├── GymMe (Project)
-│   ├── Data/
+│   ├── BackgroundServices/
+│   │   ├── IdempotencyCleanUp.cs
+│   │   ├── MembershipExpirationService.cs
+│   │   └── TrainingSessionCompletionService.cs
+│   ├── Database/
 │   │   └── AppDbContext.cs
 │   ├── Extensions/
-│   │   ├── AuthenticationExtension.cs
-│   │   ├── AuthorizationExtension.cs
-│   │   ├── DatabaseSeedExtension.cs
 │   │   ├── EndpointExtensions.cs
-│   │   ├── RateLimitingExtensions.cs
 │   │   ├── ServiceExtensions.cs
-│   │   ├── SwaggerExtensions.cs
 │   │   └── ValidationExtensions.cs
 │   ├── Features/
 │   │   ├── Accounts/
@@ -31,8 +30,10 @@ GymMe (Solution)
 │   │   │   ├── DeletePlan/
 │   │   │   ├── GetAllPlans/
 │   │   │   ├── GetPlan/
-│   │   │   ├── Migrate&DeletePlan/
+│   │   │   ├── MigrateAndDeletePlan/
 │   │   │   └── UpdatePlan/
+│   │   ├── HealthChecks/
+│   │   │   └── HealthCheck.cs
 │   │   ├── Members/
 │   │   │   ├── CreateMember/
 │   │   │   ├── DeleteMember/
@@ -48,32 +49,55 @@ GymMe (Solution)
 │   │   ├── MyProfile/
 │   │   │   └── GetMyProfile/
 │   │   └── TrainingSessions/
-│   │       ├── CreateTrainingSession
+│   │       └── CreateTrainingSession/
 │   ├── Globals/
 │   │   ├── GlobalExceptionHandler.cs
+│   │   ├── GlobalIdempotencyFilter.cs
 │   │   ├── GlobalUsings.cs
 │   │   └── GlobalValidationFilter.cs
-│   ├── Helper/
+│   ├── Helpers/
 │   │   ├── CacheTags.cs
 │   │   ├── FluentResults.cs
-│   │   ├── Pagination.cs
-│   │   └── PaginationQuery.cs
+│   │   └── PaginationHelper.cs
+│   ├── Infrastructures/
+│   │   ├── AuthAndAuthZ.cs
+│   │   ├── DatabaseSeed.cs
+│   │   ├── RateLimiting.cs
+│   │   └── Swagger.cs
 │   ├── Models/
 │   │   ├── GymPlan.cs
+│   │   ├── IdempotencyRecord.cs
 │   │   ├── Member.cs
 │   │   ├── Membership.cs
 │   │   ├── Role.cs
 │   │   ├── TrainingSession.cs
 │   │   └── User.cs
-│   ├── Others/
-│   │   └── launchSettings.json
 │   ├── Properties/
 │   │   └── launchSettings.json
 │   ├── appsettings.json
+│   ├── appsettings.Development.json
 │   ├── GymMe.csproj
 │   └── Program.cs
+├── GymMe.Tests (Project)
+│   ├── BackgroundServices/
+│   │   └── IdempotencyCleanUpServiceTests.cs
+│   ├── Extensions/
+│   │   └── ValidationExtension.Tests.cs
+│   ├── Features/
+│   │   └── GymPlan/
+│   │       └── CreatePlanHandlerTest.cs
+│   ├── Helpers/
+│   │   ├── PaginationHelperTests.cs
+│   │   └── TestDbHelper.cs
+│   ├── Models/
+│   │   ├── MemberTests.cs
+│   │   └── MembershipTests.cs
+│   ├── GlobalUsings.cs
+│   └── GymMe.Tests.csproj
+├── dotnet-tools.json
 ├── GymMe.slnx
 └── README.md
+
 
 
 
@@ -85,15 +109,20 @@ GymMe (Solution)
 
 ## 🚀 Tech Stack
 
-* **Framework:** .NET (Minimal APIs)
-* **API Documentation:** Swagger / OpenAPI (Swashbuckle) with JWT Bearer UI Auto-Authorization
-* **Database & ORM:** SQLite + Entity Framework Core (with `ExecuteUpdateAsync` & Explicit Transactions)
-* **Validation:** FluentValidation + Custom `IEndpointFilter` (`ValidationFilter<T>`)
+
+* **Framework:** .NET 11 (Minimal APIs)
+* **API Documentation:** Swagger / OpenAPI (Swashbuckle) with JWT Bearer UI Auto-Authorization & Auto `Idempotency-Key` Request Interceptor
+* **Database & ORM:** SQLite + Entity Framework Core (with `ExecuteUpdateAsync`, `ExecuteDeleteAsync`, & Explicit Transactions)
+* **Validation:** FluentValidation + Custom `IEndpointFilter` (`ValidationFilter<T>`) + Options DataAnnotations Validation (`ValidateDataAnnotations`)
 * **Error Handling & Result Pattern:** FluentResults + Centralized `IExceptionHandler` (`ProblemDetails`)
 * **Authentication & Authorization:** JWT Bearer Authentication, Role-Based Authorization Policies (`Admin`, `Trainer`, `Member`), & ASP.NET Core Identity Password Hashing
-* **Caching & Rate Limiting:** ASP.NET Core Output Caching (`CacheOutput`) & Built-in Rate Limiter Middleware (`FixedWindow` & `SlidingWindow` policies partitioned by User ID / IP)
+* **Idempotency & Resilience:** Custom `IEndpointFilter` (`IdempotencyFilter`) with SHA-256 Request Hashing & 24-Hour TTL Deduplication
+* **Background Processing:** Hosted `BackgroundService` Workers with `PeriodicTimer` & `IServiceScopeFactory` (`IdempotencyCleanupService`, `MembershipExpirationService`, `TrainingSessionCompletionService`)
+* **Health Checks:** ASP.NET Core Health Checks (`/health`, `/health/live`, `/health/ready`) with SQLite Connectivity Checks & HealthChecks UI Response Writer
+* **Caching & Rate Limiting:** ASP.NET Core Output Caching (`CacheOutput` with Tag Eviction) & Built-in Rate Limiter Middleware (`FixedWindow` & `SlidingWindow` policies partitioned by User ID / IP)
 * **Pagination:** Custom Keyset / Cursor-Based Pagination (`ToCursorPageAsync`)
 * **Optimistic Concurrency Control:** `[ConcurrencyCheck]` Version Tokens
+* **Testing & Tooling:** xUnit + In-Memory SQLite (`DataSource=:memory:`) + CSharpier Code Formatting
 * **Architecture:** Vertical Slice Architecture (Feature-First)
 
 
