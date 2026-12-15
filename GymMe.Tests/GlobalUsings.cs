@@ -15,11 +15,12 @@ global using Xunit;
 
 // GymMe: Core & Infrastructure
 global using GymMe;
+global using GymMe.Helpers;
 global using GymMe.Data;
 global using GymMe.Extensions;
 global using GymMe.GlobalExceptionHandler;
 global using GymMe.GlobalValidator;
-global using GymMe.Helpers;
+global using GymMe.Tests.Helpers;
 global using GymMe.Infrastructures;
 global using GymMe.Models;
 global using GymMe.BackgroundServices;
