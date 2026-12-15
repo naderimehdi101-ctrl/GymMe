@@ -68,7 +68,6 @@ global using GymMe.Features.Memberships.GetMembership;
 global using GymMe.Features.Memberships.UpdateMembership;
 
 // Features: TrainingSessions
-// Features: TrainingSessions
 global using GymMe.Features.TrainingSessions.CreateTrainingSession;
 global using GymMe.Features.TrainingSessions.GetTrainingSession;
 global using GymMe.Features.TrainingSessions.GetAllTrainingSessions;

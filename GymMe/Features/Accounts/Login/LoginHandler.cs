@@ -27,7 +27,7 @@ public class LoginHandler(AppDbContext db, IPasswordHasher<User> hasher, IConfig
 
     private string GenerateJWTToken(User user)
     {
-        var jwtKey = configuration["Jwt:Key"] ?? throw new ("Jwt key is missing");
+        var jwtKey = configuration["Jwt:Key"] ?? throw new InvalidOperationException("Jwt key is missing");
         var jwtIssuer = configuration["Jwt:Issuer"];
         var jwtAudience = configuration["Jwt:Audience"];
 
@@ -45,7 +45,7 @@ public class LoginHandler(AppDbContext db, IPasswordHasher<User> hasher, IConfig
             issuer: jwtIssuer,
             audience: jwtAudience,
             claims: claims,
-            expires: DateTime.UtcNow.AddMinutes(60),
+            expires: configuration.GetValue<DateTime?>("Jwt:ExpiryMinutes"),
             signingCredentials: credentials
         );
 
