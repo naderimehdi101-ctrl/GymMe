@@ -105,7 +105,7 @@ public class GetAllTrainingSessionHandlerTests
                 FocusArea = "Strength",
                 Status = Status.Scheduled
             },
-            new TrainingSession
+            new GymMe.Models.TrainingSession
             {
                 TrainerId = trainer2.Id,
                 MemberId = member.Id,
