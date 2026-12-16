@@ -52,8 +52,13 @@ global using GymMe.Features.Memberships.DeleteMembership;
 global using GymMe.Features.Memberships.GetMembership;
 global using GymMe.Features.Memberships.UpdateMembership;
 
+// GymMe.Features: TrainingSessions
+global using GymMe.Features.TrainingSessions.CreateTrainingSession;
+global using GymMe.Features.TrainingSessions.GetTrainingSession;
+global using GymMe.Features.TrainingSessions.GetAllTrainingSessions;
+global using GymMe.Features.TrainingSessions.DeleteTrainingSession;
+global using GymMe.Features.TrainingSessions.UpdateTrainingSession;
+
 // GymMe.Features: MyProfile
 global using GymMe.Features.MyProfile.GetMyProfile;
 
-// GymMe.Features: TrainingSessions
-global using GymMe.Features.TrainingSessions.CreateTrainingSession;
