@@ -16,13 +16,13 @@ public class UpdateTrainingSessionHandler(AppDbContext db)
     {
         var session = await db.TrainingSessions.FindAsync([id], ct);
         if (session is null)
-            return Result.Fail($"No Training Session found with that ID: {id}!");
+            return Result.Fail(new NotFoundError("Training Session", id));
 
         if (session.TrainerId != trainerId)
-            return Result.Fail("You can only update your own training sessions!");
+            return Result.Fail(new ForbiddenError("You can only update your own training sessions!"));
 
         if (session.Status != Status.Scheduled)
-            return Result.Fail($"Cannot update a session with status '{session.Status}'!");
+            return Result.Fail(new ConflictError($"Cannot update a session with status '{session.Status}'!"));
 
         var newEnd = request.ScheduleAt.AddMinutes(request.SessionDuration);
 
@@ -33,7 +33,7 @@ public class UpdateTrainingSessionHandler(AppDbContext db)
             .AnyAsync(existing => existing.ScheduleAt < newEnd && existing.EndTime > request.ScheduleAt, ct);
 
         if (hasSessionConflict)
-            return Result.Fail("The trainer or member already has a scheduled session overlapping this time slot!");
+            return Result.Fail(new ConflictError("The trainer or member already has a scheduled session overlapping this time slot!"));
 
         session.ScheduleAt = request.ScheduleAt;
         session.SessionDuration = request.SessionDuration;

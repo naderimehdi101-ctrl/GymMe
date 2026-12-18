@@ -8,10 +8,10 @@ public class DeleteMembershipHandler(AppDbContext db)
     {
         var foundMembership = await db.Memberships.FindAsync([id], ct);
         if (foundMembership is null)
-            return Result.Fail($"No Membership found with that ID: {id}!");
+            return Result.Fail(new NotFoundError("Memberships", id));
 
         if (foundMembership.IsActive)
-            return Result.Fail("Cannot delete an active membership!");
+            return Result.Fail(new ConflictError("Cannot delete an active membership!"));
 
         db.Memberships.Remove(foundMembership);
         await db.SaveChangesAsync(ct);

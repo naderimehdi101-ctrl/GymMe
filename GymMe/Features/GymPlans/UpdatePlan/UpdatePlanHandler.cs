@@ -11,7 +11,7 @@ public class UpdatePlanHandler(AppDbContext db)
     {
         var plan = await db.Plans.FindAsync(id);
         if (plan is null)
-            return Result.Fail($"No Plan found with that ID: {id}!");
+            return Result.Fail(new NotFoundError("Plan", id));
             
         db.Entry(plan)
           .Property(x => x.Version)

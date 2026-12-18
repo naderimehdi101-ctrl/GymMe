@@ -8,15 +8,15 @@ public class DeletePlanHandler(AppDbContext db)
         {
             var foundPlan = await db.Plans.FindAsync([id], ct);
             if(foundPlan is null)
-                return Result.Fail($"No Plan found with that ID: {id}");
+                return Result.Fail(new NotFoundError("Plan", id));
                 
             var hasMember = await db.Members.AnyAsync(x => x.GymPlanId == foundPlan.Id, ct);
             if(hasMember)
-                return Result.Fail("Plan has active members");
+                return Result.Fail(new ConflictError("Plan has active members"));
                 
             var hasMembership = await db.Memberships.AnyAsync(x => x.GymPlanId == foundPlan.Id, ct);
             if(hasMembership)
-                return Result.Fail("Plan has active memberships");
+                return Result.Fail(new ConflictError("Plan has active memberships"));
                 
             db.Plans.Remove(foundPlan);
             await db.SaveChangesAsync(ct);

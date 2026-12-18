@@ -5,8 +5,33 @@ public static class ResultExtensions
 {
     public static IResult ToProblemDetails(this ResultBase result)
     {
-        var errors = result.Reasons.Select(r => r.Message).ToList();
+        var primaryError = result.Errors.FirstOrDefault();
 
-        return Results.BadRequest(new { errors });
-    }
+        var (statusCode, title) = primaryError switch
+        {
+            NotFoundError => (StatusCodes.Status404NotFound, "Not Found"),
+            ConflictError => (StatusCodes.Status409Conflict, "Conflict"),
+            ForbiddenError => (StatusCodes.Status403Forbidden, "Forbidden"),
+            UnauthorizedError => (StatusCodes.Status401Unauthorized, "Unauthorized"),
+            ValidationError => (StatusCodes.Status400BadRequest, "Validation Error"),
+            _ => (StatusCodes.Status400BadRequest, "Bad Request")
+        };
+
+        return Results.Problem(
+        statusCode: statusCode,
+        title: title,
+        detail: primaryError?.Message ?? "An error occurred.",
+        extensions: new Dictionary<string, object?>
+        {
+            ["errors"] = result.Errors.Select(e => e.Message).ToArray()
+        });
+    }    
 }
+
+public sealed class NotFoundError(string entity, object id) : 
+        Error($"{entity} with ID '{id}' was not found.");
+
+public sealed class ConflictError(string message) : Error(message);
+public sealed class ForbiddenError(string message) : Error(message);
+public sealed class UnauthorizedError(string message) : Error(message);
+public sealed class ValidationError(string message) : Error(message);

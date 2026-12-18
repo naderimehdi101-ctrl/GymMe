@@ -15,11 +15,11 @@ public class UpdateMemberHandler(AppDbContext db)
     {
         var foundMember = await db.Members.FindAsync(id);
         if (foundMember is null)
-            return Result.Fail($"No Member found with that ID: {id}!");
+            return Result.Fail(new NotFoundError("Member", id));
             
         var plan = await db.Plans.FindAsync(request.GymPlanId);
         if (plan is null)
-            return Result.Fail($"No Plan found with that ID: {request.GymPlanId}!");
+            return Result.Fail(new NotFoundError("Plan", request.GymPlanId));
             
         db.Entry(foundMember).Property(x => x.Version).OriginalValue = request.Version;    
 

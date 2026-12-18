@@ -15,11 +15,11 @@ public class UpdateMembershipHandler(AppDbContext db)
     {
         var membership = await db.Memberships.FindAsync([id], ct);
         if (membership is null)
-            return Result.Fail($"No Membership found with that ID: {id}!");
+            return Result.Fail(new NotFoundError("Membership", id));
 
         var plan = await db.Plans.FindAsync([request.GymPlanId], ct);
         if (plan is null)
-            return Result.Fail($"No Plan found with that ID: {request.GymPlanId}!");
+            return Result.Fail(new NotFoundError("Plan", request.GymPlanId));
 
         var newEndDate = request.StartDate.AddMonths(request.DurationMonths);
 
@@ -31,7 +31,7 @@ public class UpdateMembershipHandler(AppDbContext db)
             ct);
 
         if (hasOverlappingMembership)
-            return Result.Fail("Member already has another active membership currently!");
+            return Result.Fail(new ConflictError("Member already has another active membership currently!"));
 
         membership.GymPlanId = request.GymPlanId;
         membership.StartDate = request.StartDate;
