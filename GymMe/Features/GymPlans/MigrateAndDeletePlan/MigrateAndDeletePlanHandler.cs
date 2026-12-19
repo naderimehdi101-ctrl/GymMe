@@ -3,7 +3,9 @@ namespace GymMe.Features.GymPlans.MigrateAndDeletePlan;
 
 public class MigrateAndDeletePlanHandler(AppDbContext db)
 {
-    public async Task<Result> HandleAsync(int oldPlanId, int targetPlanId)
+    public async Task<Result> HandleAsync(
+        int oldPlanId, 
+        int targetPlanId)
     {
         if (oldPlanId == targetPlanId)
             return Result.Fail($"Source and target plan cannot be the same!");

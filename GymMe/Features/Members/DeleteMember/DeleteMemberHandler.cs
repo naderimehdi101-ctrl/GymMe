@@ -21,9 +21,9 @@ public class DeleteMemberHandler(AppDbContext db)
         var expiredMemberships = await db.Memberships
             .Where(x => x.MemberId == foundMember.Id && x.EndDate < today)
             .ToListAsync(ct);
-
-        if (expiredMemberships.Count > 0)
-            db.Memberships.RemoveRange(expiredMemberships);
+            
+        var savedMembership = await db.Memberships.FindAsync(foundMember.Id);
+        db.Memberships.RemoveRange(expiredMemberships); 
 
         db.Members.Remove(foundMember);
         await db.SaveChangesAsync(ct);

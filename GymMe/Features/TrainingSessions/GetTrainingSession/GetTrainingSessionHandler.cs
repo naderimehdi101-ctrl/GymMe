@@ -18,7 +18,7 @@ public class GetTrainingSessionHandler(AppDbContext db)
     public async Task<Result<TrainingSessionResponse>> HandleAsync(
         int id,
         int userId,
-        string role,
+        Role role,
         CancellationToken ct = default)
     {
         var session = await db.TrainingSessions
@@ -41,7 +41,7 @@ public class GetTrainingSessionHandler(AppDbContext db)
         if (session is null)
             return Result.Fail<TrainingSessionResponse>($"No Training Session found with that ID: {id}!");
 
-        if (role == nameof(Role.Trainer) && session.TrainerId != userId)
+        if (role == Role.Trainer && session.TrainerId != userId)
             return Result.Fail<TrainingSessionResponse>("You are not authorized to view this training session!");
 
         return Result.Ok(session);

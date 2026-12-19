@@ -1,5 +1,3 @@
-using System.Transactions;
-using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace GymMe.Features.Accounts.RegisterAndCreateMember;
 

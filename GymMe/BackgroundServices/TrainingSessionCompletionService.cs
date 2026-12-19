@@ -32,11 +32,11 @@ public class TrainingSessionCompletionService(
         try
         {
             await using var scope = scopeFactory.CreateAsyncScope();
-            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
             var now = DateTime.UtcNow;
 
-            var completedCount = await dbContext.TrainingSessions
+            var completedCount = await db.TrainingSessions
                 .Where(x => x.Status == Status.Scheduled && x.EndTime < now)
                 .ExecuteUpdateAsync(
                     setters => setters.SetProperty(x => x.Status, Status.Completed),

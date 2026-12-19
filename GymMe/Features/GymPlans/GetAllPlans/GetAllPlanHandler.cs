@@ -1,6 +1,9 @@
 namespace GymMe.Features.GymPlans.GetAllPlans;
 
-public sealed record GymPlanResponse(int Id, string Name, decimal Price);
+public sealed record GymPlanResponse(
+    int Id, 
+    string Name, 
+    decimal Price);
 
 public class GetAllPlansHandler(AppDbContext db)
 {

@@ -11,13 +11,13 @@ public static class DeleteTrainingSessionEndpoint
             IOutputCacheStore cache,
             CancellationToken ct) =>
         {
-            var userIdClaim = user.FindFirstValue(ClaimTypes.NameIdentifier);
-            var role = user.FindFirstValue(ClaimTypes.Role);
+            var userId = user.GetUserId();
+            var role = user.GetRole();
 
-            if (!int.TryParse(userIdClaim, out var userId) || string.IsNullOrEmpty(role))
+            if (userId is null || role is null)
                 return Results.Unauthorized();
 
-            var result = await handler.HandleAsync(id, userId, role, ct);
+            var result = await handler.HandleAsync(id, userId.Value, role.Value, ct);
             if (result.IsFailed)
                 return result.ToProblemDetails();
 

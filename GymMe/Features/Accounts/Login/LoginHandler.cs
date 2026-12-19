@@ -1,12 +1,20 @@
 
-using System.IdentityModel.Tokens.Jwt;
-
 namespace GymMe.Features.Accounts.Login;
 
-public sealed record LoginRequest(string Email, string Password);
-public sealed record LoginResponse(int Id, string Token, string Email, Role Role);
+public sealed record LoginRequest(
+    string Email, 
+    string Password);
+    
+public sealed record LoginResponse(
+    int Id, 
+    string Token, 
+    string Email, 
+    Role Role);
 
-public class LoginHandler(AppDbContext db, IPasswordHasher<User> hasher, IConfiguration configuration)
+public class LoginHandler(
+    AppDbContext db, 
+    IPasswordHasher<User> hasher, 
+    IConfiguration configuration)
 {
     public async Task<Result<LoginResponse>> HandleAsync(LoginRequest request)
     {
@@ -20,12 +28,16 @@ public class LoginHandler(AppDbContext db, IPasswordHasher<User> hasher, IConfig
         if (verifyPassword == PasswordVerificationResult.Failed)
             return Result.Fail<LoginResponse>("Invalid email or password");
 
-        var token = GenerateJWTToken(user);
+        var token = GenerateJwtToken(user);
 
-        return Result.Ok(new LoginResponse(user.Id, token, email , user.Role));
+        return Result.Ok(new LoginResponse(
+            user.Id, 
+            token, 
+            email, 
+            user.Role));
     }
 
-    private string GenerateJWTToken(User user)
+    private string GenerateJwtToken(User user)
     {
         var jwtKey = configuration["Jwt:Key"] ?? throw new InvalidOperationException("Jwt key is missing");
         var jwtIssuer = configuration["Jwt:Issuer"];
@@ -45,7 +57,7 @@ public class LoginHandler(AppDbContext db, IPasswordHasher<User> hasher, IConfig
             issuer: jwtIssuer,
             audience: jwtAudience,
             claims: claims,
-            expires: configuration.GetValue<DateTime?>("Jwt:ExpiryMinutes"),
+            expires: DateTime.UtcNow.AddMinutes(60),
             signingCredentials: credentials
         );
 
