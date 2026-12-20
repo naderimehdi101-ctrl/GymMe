@@ -11,7 +11,7 @@ public sealed record LoginResponse(
     string Email, 
     Role Role);
 
-public class LoginHandler(
+public sealed class LoginHandler(
     AppDbContext db, 
     IPasswordHasher<User> hasher, 
     IConfiguration configuration)

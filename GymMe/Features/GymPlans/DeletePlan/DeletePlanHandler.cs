@@ -1,6 +1,6 @@
 namespace GymMe.Features.GymPlans.DeletePlan;
 
-public class DeletePlanHandler(AppDbContext db)
+public sealed class DeletePlanHandler(AppDbContext db)
 {
     public async Task<Result> HandleAsync(
         int id,

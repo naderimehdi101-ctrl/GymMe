@@ -13,7 +13,7 @@ public sealed record MemberResponse(
     string GymPlanName, 
     decimal GymPlanPrice);
 
-public class CreateMemberHandler(AppDbContext db)
+public sealed class CreateMemberHandler(AppDbContext db)
 {
     public async Task<Result<MemberResponse>> HandleAsync(
         CreateMemberRequest request,

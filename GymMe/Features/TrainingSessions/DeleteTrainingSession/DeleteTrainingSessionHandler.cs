@@ -1,6 +1,6 @@
 namespace GymMe.Features.TrainingSessions.DeleteTrainingSession;
 
-public class DeleteTrainingSessionHandler(AppDbContext db)
+public sealed class DeleteTrainingSessionHandler(AppDbContext db)
 {
     public async Task<Result> HandleAsync(
         int id,

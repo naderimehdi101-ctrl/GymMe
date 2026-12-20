@@ -1,6 +1,6 @@
 namespace GymMe.Features.Memberships.DeleteMembership;
 
-public class DeleteMembershipHandler(AppDbContext db)
+public sealed class DeleteMembershipHandler(AppDbContext db)
 {
     public async Task<Result> HandleAsync(
         int id,

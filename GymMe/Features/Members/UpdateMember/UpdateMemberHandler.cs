@@ -6,7 +6,7 @@ public sealed record UpdateMemberRequest(
     int GymPlanId, 
     Guid Version);
 
-public class UpdateMemberHandler(AppDbContext db)
+public sealed class UpdateMemberHandler(AppDbContext db)
 {
     public async Task<Result> HandleAsync(
         int id, 

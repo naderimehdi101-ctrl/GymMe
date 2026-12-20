@@ -13,7 +13,7 @@ public sealed record TrainingSessionResponse(
     Status Status
 );
 
-public class GetTrainingSessionHandler(AppDbContext db)
+public sealed class GetTrainingSessionHandler(AppDbContext db)
 {
     public async Task<Result<TrainingSessionResponse>> HandleAsync(
         int id,

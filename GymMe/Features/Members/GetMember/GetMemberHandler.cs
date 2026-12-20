@@ -10,7 +10,7 @@ public sealed record MemberResponse
     decimal GymPlanPrice, 
     Guid Version);
 
-public class GetMemberHandler(AppDbContext db)
+public sealed class GetMemberHandler(AppDbContext db)
 {
     public async Task<Result<MemberResponse>> HandleAsync(int id, CancellationToken ct = default)
     {

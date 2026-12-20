@@ -8,7 +8,7 @@ public sealed record MemberResponse(
     string GymPlanName, 
     decimal GymPlanPrice);
 
-public class GetAllMembersHandler(AppDbContext db)
+public sealed class GetAllMembersHandler(AppDbContext db)
 {
     public async Task<Result<CursorPagedResponse<MemberResponse>>> HandleAsync(
         [AsParameters] PaginationQuery query,

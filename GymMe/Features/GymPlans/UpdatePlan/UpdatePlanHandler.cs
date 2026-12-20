@@ -5,7 +5,7 @@ public sealed record UpdatePlanRequest(
     decimal Price, 
     Guid Version);
 
-public class UpdatePlanHandler(AppDbContext db)
+public sealed class UpdatePlanHandler(AppDbContext db)
 {
     public async Task<Result> HandleAsync(
         int id, 

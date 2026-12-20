@@ -9,7 +9,7 @@ public sealed record GymPlanResponse(
     string Name, 
     decimal Price);
 
-public class CreatePlanHandler(AppDbContext db)
+public sealed class CreatePlanHandler(AppDbContext db)
 {
     public async Task<Result<GymPlanResponse>> HandleAsync(
         CreatePlanRequest request,

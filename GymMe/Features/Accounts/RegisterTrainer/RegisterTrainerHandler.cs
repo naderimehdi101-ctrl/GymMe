@@ -10,7 +10,7 @@ public sealed record RegisterTrainerResponse(
     string Email, 
     Role Role);
 
-public class RegisterTrainerHandler(
+public sealed class RegisterTrainerHandler(
     AppDbContext db, 
     IPasswordHasher<User> hasher)
 {

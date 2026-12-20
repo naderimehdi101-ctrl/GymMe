@@ -13,7 +13,7 @@ public sealed record MembershipResponse(
     bool IsActive
 );
 
-public class GetAllMembershipHandler(AppDbContext db)
+public sealed class GetAllMembershipHandler(AppDbContext db)
 {
     public async Task<Result<CursorPagedResponse<MembershipResponse>>> HandleAsync(
         [AsParameters] PaginationQuery query,

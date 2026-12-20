@@ -6,7 +6,7 @@ public sealed record GymPlanResponse(
     decimal Price, 
     Guid Version);
 
-public class GetPlanHandler(AppDbContext db)
+public sealed class GetPlanHandler(AppDbContext db)
 {
     public async Task<Result<GymPlanResponse>> HandleAsync(
         int id, 

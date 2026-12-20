@@ -14,7 +14,7 @@ public sealed record MembershipResponse(
     bool IsActive
 );
 
-public class CreateMembershipHandler(AppDbContext db)
+public sealed class CreateMembershipHandler(AppDbContext db)
 {
     public async Task<Result<MembershipResponse>> HandleAsync(
         CreateMembershipRequest request,

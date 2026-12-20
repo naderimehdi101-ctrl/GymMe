@@ -11,7 +11,7 @@ public class DeleteTrainingSessionHandlerTests
 
         var handler = new DeleteTrainingSessionHandler(db);
 
-        var result = await handler.HandleAsync(id: 999, userId: 1, role: nameof(Role.Admin), CancellationToken.None);
+        var result = await handler.HandleAsync(id: 999, userId: 1, role: Role.Admin, CancellationToken.None);
 
         Assert.True(result.IsFailed);
         Assert.Equal("No Training Session found with that ID: 999!", result.Errors.First().Message);
