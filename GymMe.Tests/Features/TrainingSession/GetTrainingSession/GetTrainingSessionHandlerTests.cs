@@ -14,7 +14,8 @@ public class GetTrainingSessionHandlerTests
         var result = await handler.HandleAsync(id: 999, userId: 1, role: Role.Admin, CancellationToken.None);
 
         Assert.True(result.IsFailed);
-        Assert.Equal("No Training Session found with that ID: 999!", result.Errors.First().Message);
+        Assert.IsType<NotFoundError>(result.Errors.First());
+        Assert.Equal("Training Session with ID '999' was not found.", result.Errors.First().Message);
     }
 
     [Fact]
@@ -56,6 +57,7 @@ public class GetTrainingSessionHandlerTests
         var result = await handler.HandleAsync(session.Id, otherTrainer.Id, Role.Trainer, CancellationToken.None);
 
         Assert.True(result.IsFailed);
+        Assert.IsType<ForbiddenError>(result.Errors.First());
         Assert.Equal("You are not authorized to view this training session!", result.Errors.First().Message);
     }
 

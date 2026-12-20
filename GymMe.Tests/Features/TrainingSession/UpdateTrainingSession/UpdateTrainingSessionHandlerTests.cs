@@ -19,7 +19,8 @@ public class UpdateTrainingSessionHandlerTests
         var result = await handler.HandleAsync(id: 999, trainerId: 1, request, CancellationToken.None);
 
         Assert.True(result.IsFailed);
-        Assert.Equal("No Training Session found with that ID: 999!", result.Errors.First().Message);
+        Assert.IsType<NotFoundError>(result.Errors.First());
+        Assert.Equal("Training Session with ID '999' was not found.", result.Errors.First().Message);
     }
 
     [Fact]
@@ -66,6 +67,7 @@ public class UpdateTrainingSessionHandlerTests
         var result = await handler.HandleAsync(session.Id, otherTrainer.Id, request, CancellationToken.None);
 
         Assert.True(result.IsFailed);
+        Assert.IsType<ForbiddenError>(result.Errors.First());
         Assert.Equal("You can only update your own training sessions!", result.Errors.First().Message);
     }
 
@@ -114,6 +116,7 @@ public class UpdateTrainingSessionHandlerTests
         var result = await handler.HandleAsync(session.Id, trainer.Id, request, CancellationToken.None);
 
         Assert.True(result.IsFailed);
+        Assert.IsType<ConflictError>(result.Errors.First());
         Assert.Equal($"Cannot update a session with status '{nonScheduledStatus}'!", result.Errors.First().Message);
     }
 
@@ -171,6 +174,7 @@ public class UpdateTrainingSessionHandlerTests
         var result = await handler.HandleAsync(sessionToUpdate.Id, trainer.Id, request, CancellationToken.None);
 
         Assert.True(result.IsFailed);
+        Assert.IsType<ConflictError>(result.Errors.First());
         Assert.Equal(
             "The trainer or member already has a scheduled session overlapping this time slot!",
             result.Errors.First().Message);
@@ -230,6 +234,7 @@ public class UpdateTrainingSessionHandlerTests
         var result = await handler.HandleAsync(sessionToUpdate.Id, trainer1.Id, request, CancellationToken.None);
 
         Assert.True(result.IsFailed);
+        Assert.IsType<ConflictError>(result.Errors.First());
         Assert.Equal(
             "The trainer or member already has a scheduled session overlapping this time slot!",
             result.Errors.First().Message);

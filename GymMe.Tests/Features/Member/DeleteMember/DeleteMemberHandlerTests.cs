@@ -14,6 +14,7 @@ public class DeleteMemberHandlerTests
         var result = await handler.HandleAsync(id: 999, CancellationToken.None);
 
         Assert.True(result.IsFailed);
+        Assert.IsType<NotFoundError>(result.Errors.First());
         Assert.Equal("Member with ID '999' was not found.", result.Errors.First().Message);
     }
 
@@ -49,6 +50,7 @@ public class DeleteMemberHandlerTests
         var result = await handler.HandleAsync(member.Id, CancellationToken.None);
 
         Assert.True(result.IsFailed);
+        Assert.IsType<ConflictError>(result.Errors.First());
         Assert.Equal("Member has an active membership!", result.Errors.First().Message);
         Assert.NotNull(await db.Members.FindAsync(member.Id));
     }

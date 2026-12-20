@@ -68,7 +68,8 @@ public class CreateMembershipHandlerTests
         var result = await handler.HandleAsync(request, CancellationToken.None);
 
         Assert.True(result.IsFailed);
-        Assert.Equal("No Member found with that ID: 999!", result.Errors.First().Message);
+        Assert.IsType<NotFoundError>(result.Errors.First());
+        Assert.Equal("Member with ID '999' was not found.", result.Errors.First().Message);
         Assert.Empty(await db.Memberships.ToListAsync());
     }
 
@@ -94,7 +95,8 @@ public class CreateMembershipHandlerTests
         var result = await handler.HandleAsync(request, CancellationToken.None);
 
         Assert.True(result.IsFailed);
-        Assert.Equal("No Plan found with that ID: 999!", result.Errors.First().Message);
+        Assert.IsType<NotFoundError>(result.Errors.First());
+        Assert.Equal("Plan with ID '999' was not found.", result.Errors.First().Message);
         Assert.Empty(await db.Memberships.ToListAsync());
     }
 
@@ -131,6 +133,7 @@ public class CreateMembershipHandlerTests
         var result = await handler.HandleAsync(request, CancellationToken.None);
 
         Assert.True(result.IsFailed);
+        Assert.IsType<ConflictError>(result.Errors.First());
         Assert.Equal("Member has already an active Membership!", result.Errors.First().Message);
         Assert.Equal(1, await db.Memberships.CountAsync());
     }

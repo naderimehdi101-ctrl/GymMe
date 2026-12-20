@@ -14,6 +14,7 @@ public class DeleteTrainingSessionHandlerTests
         var result = await handler.HandleAsync(id: 999, userId: 1, role: Role.Admin, CancellationToken.None);
 
         Assert.True(result.IsFailed);
+        Assert.IsType<NotFoundError>(result.Errors.First());
         Assert.Equal("Training Session with ID '999' was not found.", result.Errors.First().Message);
     }
 
@@ -56,6 +57,7 @@ public class DeleteTrainingSessionHandlerTests
         var result = await handler.HandleAsync(session.Id, otherTrainer.Id, Role.Trainer, CancellationToken.None);
 
         Assert.True(result.IsFailed);
+        Assert.IsType<ForbiddenError>(result.Errors.First());
         Assert.Equal("You can only delete your own training sessions!", result.Errors.First().Message);
         Assert.NotNull(await db.TrainingSessions.FindAsync(session.Id));
     }
@@ -98,6 +100,7 @@ public class DeleteTrainingSessionHandlerTests
         var result = await handler.HandleAsync(session.Id, trainer.Id, Role.Trainer, CancellationToken.None);
 
         Assert.True(result.IsFailed);
+        Assert.IsType<ConflictError>(result.Errors.First());
         Assert.Equal("Cannot delete a scheduled training session! Cancel it first.", result.Errors.First().Message);
         Assert.NotNull(await db.TrainingSessions.FindAsync(session.Id));
     }

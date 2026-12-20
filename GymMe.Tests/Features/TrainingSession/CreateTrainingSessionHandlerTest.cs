@@ -80,6 +80,7 @@ public class CreateTrainingSessionHandlerTest
         var result = await handler.HandleAsync(trainer.Id, request, CancellationToken.None);
 
         Assert.True(result.IsFailed);
+        Assert.IsType<ConflictError>(result.Errors.First());
         Assert.Equal("Member has no active membership!", result.Errors.First().Message);
         Assert.Empty(await db.TrainingSessions.ToListAsync());
     }
@@ -126,6 +127,7 @@ public class CreateTrainingSessionHandlerTest
     var result = await handler.HandleAsync(trainer.Id, request, CancellationToken.None);
 
     Assert.True(result.IsFailed);
+    Assert.IsType<ConflictError>(result.Errors.First());
     Assert.Equal("Member has no active membership!", result.Errors.First().Message);
     Assert.Empty(await db.TrainingSessions.ToListAsync());
 }
@@ -196,6 +198,7 @@ public class CreateTrainingSessionHandlerTest
     var result = await handler.HandleAsync(trainer.Id, overlappingRequest, CancellationToken.None);
 
     Assert.True(result.IsFailed);
+    Assert.IsType<ConflictError>(result.Errors.First());
     Assert.Equal(
         "The trainer or member already has a scheduled session overlapping this time slot!",
         result.Errors.First().Message);
@@ -257,6 +260,7 @@ public async Task HandleAsync_MemberHasOverlappingSessionWithAnotherTrainer_Retu
     var result = await handler.HandleAsync(trainer2.Id, overlappingRequest, CancellationToken.None);
 
     Assert.True(result.IsFailed);
+    Assert.IsType<ConflictError>(result.Errors.First());
     Assert.Equal(
         "The trainer or member already has a scheduled session overlapping this time slot!",
         result.Errors.First().Message);

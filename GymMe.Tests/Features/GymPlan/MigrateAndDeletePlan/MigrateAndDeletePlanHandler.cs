@@ -18,6 +18,7 @@ public class MigrateAndDeletePlanHandlerTests
         var result = await handler.HandleAsync(plan.Id, plan.Id);
 
         Assert.True(result.IsFailed);
+        Assert.IsType<ConflictError>(result.Errors.First());
         Assert.Equal("Source and target plan cannot be the same!", result.Errors.First().Message);
         Assert.NotNull(await db.Plans.FindAsync(plan.Id));
     }
@@ -38,7 +39,8 @@ public class MigrateAndDeletePlanHandlerTests
         var result = await handler.HandleAsync(oldPlanId: 999, targetPlanId: targetPlan.Id);
 
         Assert.True(result.IsFailed);
-        Assert.Equal("No Plan found with that ID: 999!", result.Errors.First().Message);
+        Assert.IsType<NotFoundError>(result.Errors.First());
+        Assert.Equal("Plan with ID '999' was not found.", result.Errors.First().Message);
         Assert.NotNull(await db.Plans.FindAsync(targetPlan.Id));
     }
 
@@ -58,7 +60,8 @@ public class MigrateAndDeletePlanHandlerTests
         var result = await handler.HandleAsync(oldPlanId: oldPlan.Id, targetPlanId: 999);
 
         Assert.True(result.IsFailed);
-        Assert.Equal("No Plan found with that ID: 999!", result.Errors.First().Message);
+        Assert.IsType<NotFoundError>(result.Errors.First());
+        Assert.Equal("Plan with ID '999' was not found.", result.Errors.First().Message);
         Assert.NotNull(await db.Plans.FindAsync(oldPlan.Id));
     }
 
