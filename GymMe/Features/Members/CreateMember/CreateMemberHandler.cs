@@ -21,7 +21,7 @@ public sealed class CreateMemberHandler(AppDbContext db)
     {
         var plan = await db.Plans.FindAsync(request.GymPlanId);
         if (plan is null)
-            return Result.Fail<MemberResponse>($"No Plan found with that ID: {request.GymPlanId}!");
+            return Result.Fail<MemberResponse>(new NotFoundError("Plan", request.GymPlanId));
 
         var newMember = new Member
         {

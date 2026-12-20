@@ -39,10 +39,10 @@ public sealed class GetTrainingSessionHandler(AppDbContext db)
             .FirstOrDefaultAsync(ct);
 
         if (session is null)
-            return Result.Fail<TrainingSessionResponse>($"No Training Session found with that ID: {id}!");
+            return Result.Fail<TrainingSessionResponse>(new NotFoundError("Training Session", id));
 
         if (role == Role.Trainer && session.TrainerId != userId)
-            return Result.Fail<TrainingSessionResponse>("You are not authorized to view this training session!");
+            return Result.Fail<TrainingSessionResponse>(new ForbiddenError("You are not authorized to view this training session!"));
 
         return Result.Ok(session);
     }

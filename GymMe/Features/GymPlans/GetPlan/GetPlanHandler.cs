@@ -24,7 +24,7 @@ public sealed class GetPlanHandler(AppDbContext db)
         .FirstOrDefaultAsync(ct);
         
         if (gymPlan is null)
-            return Result.Fail<GymPlanResponse>($"No Plan found with that ID: {id}!");
+            return Result.Fail<GymPlanResponse>(new NotFoundError("Plan", id));
 
         return Result.Ok(gymPlan);
     }

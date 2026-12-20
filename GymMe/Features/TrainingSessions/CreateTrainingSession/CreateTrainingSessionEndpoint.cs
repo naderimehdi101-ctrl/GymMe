@@ -13,11 +13,11 @@ public static class CreateTrainingSessionEndpoint
             IOutputCacheStore cache,
             CancellationToken ct) =>
         {
-            var userIdClaim = user.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (!int.TryParse(userIdClaim, out var trainerId))
+            var trainerId = user.GetUserId();
+            if (trainerId is null)
                 return Results.Unauthorized();
                 
-            var result = await handler.HandleAsync(trainerId, request, ct);
+            var result = await handler.HandleAsync(trainerId.Value, request, ct);
             if (result.IsFailed)
                 return result.ToProblemDetails();
 

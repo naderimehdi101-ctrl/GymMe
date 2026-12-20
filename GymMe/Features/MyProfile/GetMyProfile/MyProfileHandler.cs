@@ -31,7 +31,7 @@ public sealed class GetMyProfileHandler(AppDbContext db)
                 .FirstOrDefaultAsync(ct);
                 
             if(member is null)
-                return Result.Fail<MyProfileResponse>("No Member profile is linked to this account!");
+                return Result.Fail<MyProfileResponse>(new NotFoundError("Member Profile", myId));
                 
             return Result.Ok(member);    
         }

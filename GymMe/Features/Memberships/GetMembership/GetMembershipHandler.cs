@@ -33,7 +33,7 @@ public sealed class GetMembershipHandler(AppDbContext db)
             .FirstOrDefaultAsync(ct);
 
         if (membership is null)
-            return Result.Fail<MembershipResponse>($"No Membership found with that ID: {id}!");
+            return Result.Fail<MembershipResponse>(new NotFoundError("Membership", id));
 
         return Result.Ok(membership);
     }

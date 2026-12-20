@@ -8,15 +8,15 @@ public sealed class MigrateAndDeletePlanHandler(AppDbContext db)
         int targetPlanId)
     {
         if (oldPlanId == targetPlanId)
-            return Result.Fail($"Source and target plan cannot be the same!");
+            return Result.Fail(new ConflictError($"Source and target plan cannot be the same!"));
 
         var oldPlan = await db.Plans.FindAsync(oldPlanId);
         if (oldPlan is null)
-            return Result.Fail($"No Plan found with that ID: {oldPlanId}!");
+            return Result.Fail(new NotFoundError("Plan", oldPlanId));
 
         var targetPlan = await db.Plans.FindAsync(targetPlanId);
         if (targetPlan is null)
-            return Result.Fail($"No Plan found with that ID: {targetPlanId}!");
+            return Result.Fail(new NotFoundError("Plan", targetPlanId));
 
         await using var transaction = await db.Database.BeginTransactionAsync();
 

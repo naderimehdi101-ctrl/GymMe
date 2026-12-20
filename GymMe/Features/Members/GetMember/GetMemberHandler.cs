@@ -29,7 +29,7 @@ public sealed class GetMemberHandler(AppDbContext db)
     .FirstOrDefaultAsync(ct);
 
         if (member is null)
-            return Result.Fail<MemberResponse>($"No Member found with that ID: {id}!");
+            return Result.Fail<MemberResponse>(new NotFoundError("Member", id));
 
         return Result.Ok(member);
     }

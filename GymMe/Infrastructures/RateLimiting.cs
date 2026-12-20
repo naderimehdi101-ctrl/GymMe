@@ -54,10 +54,8 @@ internal static class RateLimitPartitionKey
 {
     public static string ForUserOrIp(HttpContext httpContext)
     {
-        var userId =
-            httpContext.User.FindFirstValue(ClaimTypes.NameIdentifier) ??
-            httpContext.User.FindFirstValue(JwtRegisteredClaimNames.Sub);
-        if (!string.IsNullOrWhiteSpace(userId))
+        var userId = httpContext.User.GetUserId();
+        if(userId is null)
             return $"user ID: {userId}";
 
         var ip = httpContext.Connection.RemoteIpAddress;

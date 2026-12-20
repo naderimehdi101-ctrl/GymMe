@@ -24,15 +24,15 @@ public sealed class CreateMembershipHandler(AppDbContext db)
 
         var member = await db.Members.FindAsync([request.MemberId], ct);
         if (member is null)
-            return Result.Fail<MembershipResponse>($"No Member found with that ID: {request.MemberId}!");
+            return Result.Fail<MembershipResponse>(new NotFoundError("Member", request.MemberId));
 
         var plan = await db.Plans.FindAsync([request.GymPlanId], ct);
         if (plan is null)
-            return Result.Fail<MembershipResponse>($"No Plan found with that ID: {request.GymPlanId}!");
+            return Result.Fail<MembershipResponse>(new NotFoundError("Plan", request.GymPlanId));
 
         var hasActiveMembership = await db.Memberships.AnyAsync(m => m.MemberId == member.Id && m.EndDate >= startDate, ct);
         if (hasActiveMembership)
-            return Result.Fail<MembershipResponse>("Member has already an active Membership!");
+            return Result.Fail<MembershipResponse>(new ConflictError("Member has already an active Membership!"));
 
         member.Version = Guid.NewGuid();
 

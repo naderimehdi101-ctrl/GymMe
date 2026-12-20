@@ -30,24 +30,25 @@ public sealed class CreateTrainingSessionHandler(AppDbContext db)
         
         var trainer = await db.Users.FirstOrDefaultAsync(x => x.Id == trainerId && x.Role == Role.Trainer);
         if(trainer is null)
-            return Result.Fail<TrainingSessionResponse>($"No Trainer found with that ID: {trainerId}!");
+            return Result.Fail<TrainingSessionResponse>(new NotFoundError("Trainer", trainerId));
         
         var member = await db.Members.FindAsync([request.MemberId], ct);
         if(member is null)
-            return Result.Fail<TrainingSessionResponse>($"No Member found with that ID: {request.MemberId}");
+            return Result.Fail<TrainingSessionResponse>(new NotFoundError("Member", request.MemberId));
             
         var hasMembership = await db.Memberships
         .Where(x => x.MemberId == member.Id)
         .AnyAsync(x => x.EndDate >= DateOnly.FromDateTime(DateTime.UtcNow), ct);
         if(!hasMembership)
-            return Result.Fail<TrainingSessionResponse>("Member has no active membership!");
+            return Result.Fail<TrainingSessionResponse>(new ConflictError("Member has no active membership!"));
             
         var hasSessionConflict = await db.TrainingSessions
             .Where(x => (x.TrainerId == trainerId || x.MemberId == request.MemberId)&& x.Status == Status.Scheduled)
             .AnyAsync(existing => existing.ScheduleAt < newEnd && existing.EndTime > request.ScheduleAt, ct);   
         
         if(hasSessionConflict)
-            return Result.Fail<TrainingSessionResponse>("The trainer or member already has a scheduled session overlapping this time slot!");
+            return Result.Fail<TrainingSessionResponse>(new ConflictError
+                ("The trainer or member already has a scheduled session overlapping this time slot!"));
                
         var newSession = new TrainingSession
         {
