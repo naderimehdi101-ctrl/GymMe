@@ -6,7 +6,7 @@ public sealed record UpdateTrainingSessionRequest(
     string FocusArea
 );
 
-public class UpdateTrainingSessionHandler(AppDbContext db)
+public sealed class UpdateTrainingSessionHandler(AppDbContext db)
 {
     public async Task<Result> HandleAsync(
         int id,

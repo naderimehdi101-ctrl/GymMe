@@ -7,7 +7,7 @@ public class MembershipExpirationService(
 {
     private readonly TimeSpan _interval = TimeSpan.FromHours(1);
 
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    protected override async Task ExecuteAsync(CancellationToken ct)
     {
         logger.LogInformation("MembershipExpirationService started.");
 
@@ -15,12 +15,11 @@ public class MembershipExpirationService(
 
         try
         {
-            // Runs immediately on startup, then waits for each hourly tick
             do
             {
-                await ExpireMembershipsAsync(stoppingToken);
+                await ExpireMembershipsAsync(ct);
             }
-            while (await timer.WaitForNextTickAsync(stoppingToken));
+            while (await timer.WaitForNextTickAsync(ct));
         }
         catch (OperationCanceledException)
         {
@@ -28,20 +27,20 @@ public class MembershipExpirationService(
         }
     }
 
-    private async Task ExpireMembershipsAsync(CancellationToken stoppingToken)
+    private async Task ExpireMembershipsAsync(CancellationToken ct)
     {
         try
         {
             await using var scope = scopeFactory.CreateAsyncScope();
-            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
             var now = DateOnly.FromDateTime(DateTime.UtcNow);
 
-            var expiredCount = await dbContext.Memberships
+            var expiredCount = await db.Memberships
                 .Where(m => m.Status == MembershipStatus.Active && m.EndDate < now)
                 .ExecuteUpdateAsync(
                     setters => setters.SetProperty(m => m.Status, MembershipStatus.Expired),
-                    stoppingToken);
+                    ct);
 
             if (expiredCount > 0)
             {

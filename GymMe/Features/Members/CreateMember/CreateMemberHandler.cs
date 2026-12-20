@@ -13,11 +13,11 @@ public sealed record MemberResponse(
     string GymPlanName, 
     decimal GymPlanPrice);
 
-public class CreateMemberHandler(AppDbContext db)
+public sealed class CreateMemberHandler(AppDbContext db)
 {
     public async Task<Result<MemberResponse>> HandleAsync(
         CreateMemberRequest request,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var plan = await db.Plans.FindAsync(request.GymPlanId);
         if (plan is null)

@@ -1,13 +1,19 @@
 namespace GymMe.Features.GymPlans.CreatePlan;
 
-public sealed record CreatePlanRequest(string Name, decimal Price);
-public sealed record GymPlanResponse(int Id, string Name, decimal Price);
+public sealed record CreatePlanRequest(
+    string Name, 
+    decimal Price);
+    
+public sealed record GymPlanResponse(
+    int Id, 
+    string Name, 
+    decimal Price);
 
-public class CreatePlanHandler(AppDbContext db)
+public sealed class CreatePlanHandler(AppDbContext db)
 {
     public async Task<Result<GymPlanResponse>> HandleAsync(
         CreatePlanRequest request,
-        CancellationToken ct)
+        CancellationToken ct = default)
     {
         var newGymPlan = new GymPlan
         {
@@ -18,6 +24,9 @@ public class CreatePlanHandler(AppDbContext db)
         db.Plans.Add(newGymPlan);
         await db.SaveChangesAsync(ct);
 
-        return Result.Ok(new GymPlanResponse(newGymPlan.Id, newGymPlan.Name, newGymPlan.Price));
+        return Result.Ok(new GymPlanResponse(
+            newGymPlan.Id, 
+            newGymPlan.Name, 
+            newGymPlan.Price));
     }
 }

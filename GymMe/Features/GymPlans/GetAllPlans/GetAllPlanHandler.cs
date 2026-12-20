@@ -1,8 +1,11 @@
 namespace GymMe.Features.GymPlans.GetAllPlans;
 
-public sealed record GymPlanResponse(int Id, string Name, decimal Price);
+public sealed record GymPlanResponse(
+    int Id, 
+    string Name, 
+    decimal Price);
 
-public class GetAllPlansHandler(AppDbContext db)
+public sealed class GetAllPlansHandler(AppDbContext db)
 {
     public async Task<Result<CursorPagedResponse<GymPlanResponse>>> HandleAsync(
         [AsParameters] PaginationQuery query,

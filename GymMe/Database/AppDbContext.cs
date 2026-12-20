@@ -34,7 +34,7 @@ public class AppDbContext : DbContext
             .HasOne(x => x.Member)
             .WithMany()
             .HasForeignKey(x => x.MemberId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Cascade);
         modelBuilder.Entity<Membership>()
             .HasOne(x => x.GymPlan)
             .WithMany()

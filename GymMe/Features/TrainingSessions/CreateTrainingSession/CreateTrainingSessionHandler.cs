@@ -19,7 +19,7 @@ public sealed record TrainingSessionResponse(
     string FocusArea,
     Status Status);
 
-public class CreateTrainingSessionHandler(AppDbContext db)
+public sealed class CreateTrainingSessionHandler(AppDbContext db)
 {
     public async Task<Result<TrainingSessionResponse>> HandleAsync(
         int trainerId,

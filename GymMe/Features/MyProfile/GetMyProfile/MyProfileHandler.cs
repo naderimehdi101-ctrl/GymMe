@@ -10,7 +10,7 @@ public sealed record MyProfileResponse(
     Guid Version
 );
 
-public class GetMyProfileHandler(AppDbContext db)
+public sealed class GetMyProfileHandler(AppDbContext db)
 {
     public async Task<Result<MyProfileResponse>> HandleAsync(
         int myId, 

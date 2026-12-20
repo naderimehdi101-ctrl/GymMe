@@ -9,11 +9,11 @@ public static class GetMyProfileEndpoint
             GetMyProfileHandler handler,
             CancellationToken ct) =>
         {
-            var userIdClaim = user.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (!int.TryParse(userIdClaim, out var userId))
+            var userId = user.GetUserId() ;
+            if (userId is null)
                 return Results.Unauthorized();
 
-            var result = await handler.HandleAsync(userId, ct);
+            var result = await handler.HandleAsync(userId.Value, ct);
             if (result.IsFailed)
                 return result.ToProblemDetails();
 

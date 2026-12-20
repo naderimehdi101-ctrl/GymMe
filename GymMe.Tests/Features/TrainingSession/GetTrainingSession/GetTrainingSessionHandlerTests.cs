@@ -1,0 +1,156 @@
+namespace GymMe.Tests.Features.TrainingSessions;
+
+public class GetTrainingSessionHandlerTests
+{
+    [Fact]
+    public async Task HandleAsync_SessionNotFound_ReturnsFailure()
+    {
+        var (connection, db) = await TestDbHelper.CreateAppDbContextAsync();
+        await using var _ = db;
+        await using var __ = connection;
+
+        var handler = new GetTrainingSessionHandler(db);
+
+        var result = await handler.HandleAsync(id: 999, userId: 1, role: Role.Admin, CancellationToken.None);
+
+        Assert.True(result.IsFailed);
+        Assert.Equal("No Training Session found with that ID: 999!", result.Errors.First().Message);
+    }
+
+    [Fact]
+    public async Task HandleAsync_TrainerViewsAnotherTrainersSession_ReturnsFailure()
+    {
+        var (connection, db) = await TestDbHelper.CreateAppDbContextAsync();
+        await using var _ = db;
+        await using var __ = connection;
+
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var startTime = DateTime.UtcNow.AddDays(1).Date.AddHours(10);
+
+        var ownerTrainer = new User { Email = "owner@gymme.com", PasswordHash = "hash1234", Role = Role.Trainer };
+        var otherTrainer = new User { Email = "other@gymme.com", PasswordHash = "hash1234", Role = Role.Trainer };
+        var plan = new GymMe.Models.GymPlan { Name = "Basic", Price = 29.99m };
+        db.Users.AddRange(ownerTrainer, otherTrainer);
+        db.Plans.Add(plan);
+        await db.SaveChangesAsync();
+
+        var member = new Member { Name = "Alex", DateOfBirth = today.AddYears(-25), GymPlanId = plan.Id };
+        db.Members.Add(member);
+        await db.SaveChangesAsync();
+
+        var session = new GymMe.Models.TrainingSession
+        {
+            TrainerId = ownerTrainer.Id,
+            MemberId = member.Id,
+            ScheduleAt = startTime,
+            SessionDuration = 60,
+            EndTime = startTime.AddMinutes(60),
+            FocusArea = "Strength",
+            Status = Status.Scheduled
+        };
+        db.TrainingSessions.Add(session);
+        await db.SaveChangesAsync();
+
+        var handler = new GetTrainingSessionHandler(db);
+
+        var result = await handler.HandleAsync(session.Id, otherTrainer.Id, Role.Trainer, CancellationToken.None);
+
+        Assert.True(result.IsFailed);
+        Assert.Equal("You are not authorized to view this training session!", result.Errors.First().Message);
+    }
+
+    [Fact]
+    public async Task HandleAsync_OwnerTrainerViewsOwnSession_ReturnsSessionDetails()
+    {
+        var (connection, db) = await TestDbHelper.CreateAppDbContextAsync();
+        await using var _ = db;
+        await using var __ = connection;
+
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var startTime = DateTime.UtcNow.AddDays(1).Date.AddHours(11);
+
+        var trainer = new User { Email = "coach@gymme.com", PasswordHash = "hash1234", Role = Role.Trainer };
+        var plan = new GymMe.Models.GymPlan { Name = "Pro", Price = 59.99m };
+        db.Users.Add(trainer);
+        db.Plans.Add(plan);
+        await db.SaveChangesAsync();
+
+        var member = new Member { Name = "Jordan", DateOfBirth = today.AddYears(-27), GymPlanId = plan.Id };
+        db.Members.Add(member);
+        await db.SaveChangesAsync();
+
+        var session = new GymMe.Models.TrainingSession
+        {
+            TrainerId = trainer.Id,
+            MemberId = member.Id,
+            ScheduleAt = startTime,
+            SessionDuration = 45,
+            EndTime = startTime.AddMinutes(45),
+            FocusArea = "Conditioning",
+            Status = Status.Scheduled
+        };
+        db.TrainingSessions.Add(session);
+        await db.SaveChangesAsync();
+
+        var handler = new GetTrainingSessionHandler(db);
+
+        var result = await handler.HandleAsync(session.Id, trainer.Id, Role.Trainer, CancellationToken.None);
+
+        Assert.True(result.IsSuccess);
+        Assert.Equal(session.Id, result.Value.Id);
+        Assert.Equal(trainer.Id, result.Value.TrainerId);
+        Assert.Equal("coach@gymme.com", result.Value.TrainerEmail);
+        Assert.Equal(member.Id, result.Value.MemberId);
+        Assert.Equal("Jordan", result.Value.MemberName);
+        Assert.Equal(startTime, result.Value.ScheduledAt);
+        Assert.Equal(startTime.AddMinutes(45), result.Value.EndTime);
+        Assert.Equal(45, result.Value.SessionDuration);
+        Assert.Equal("Conditioning", result.Value.FocusArea);
+        Assert.Equal(Status.Scheduled, result.Value.Status);
+    }
+
+    [Fact]
+    public async Task HandleAsync_AdminViewsAnyTrainersSession_ReturnsSessionDetails()
+    {
+        var (connection, db) = await TestDbHelper.CreateAppDbContextAsync();
+        await using var _ = db;
+        await using var __ = connection;
+
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var startTime = DateTime.UtcNow.AddDays(1).Date.AddHours(14);
+
+        var trainer = new User { Email = "trainer@gymme.com", PasswordHash = "hash1234", Role = Role.Trainer };
+        var admin = new User { Email = "admin@gymme.com", PasswordHash = "hash1234", Role = Role.Admin };
+        var plan = new GymMe.Models.GymPlan { Name = "Gold", Price = 49.99m };
+        db.Users.AddRange(trainer, admin);
+        db.Plans.Add(plan);
+        await db.SaveChangesAsync();
+
+        var member = new Member { Name = "Sam", DateOfBirth = today.AddYears(-30), GymPlanId = plan.Id };
+        db.Members.Add(member);
+        await db.SaveChangesAsync();
+
+        var session = new GymMe.Models.TrainingSession
+        {
+            TrainerId = trainer.Id,
+            MemberId = member.Id,
+            ScheduleAt = startTime,
+            SessionDuration = 60,
+            EndTime = startTime.AddMinutes(60),
+            FocusArea = "Mobility",
+            Status = Status.Completed
+        };
+        db.TrainingSessions.Add(session);
+        await db.SaveChangesAsync();
+
+        var handler = new GetTrainingSessionHandler(db);
+
+        var result = await handler.HandleAsync(session.Id, admin.Id, Role.Admin, CancellationToken.None);
+
+        Assert.True(result.IsSuccess);
+        Assert.Equal(session.Id, result.Value.Id);
+        Assert.Equal("trainer@gymme.com", result.Value.TrainerEmail);
+        Assert.Equal("Sam", result.Value.MemberName);
+        Assert.Equal(Status.Completed, result.Value.Status);
+    }
+}

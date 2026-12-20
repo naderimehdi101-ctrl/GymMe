@@ -13,18 +13,17 @@ public sealed record TrainingSessionResponse(
     Status Status
 );
 
-public class GetAllTrainingSessionHandler(AppDbContext db)
+public sealed class GetAllTrainingSessionHandler(AppDbContext db)
 {
     public async Task<Result<CursorPagedResponse<TrainingSessionResponse>>> HandleAsync(
         int userId,
-        string role,
+        Role role,
         PaginationQuery query,
         CancellationToken ct = default)
     {
         var sessionsQuery = db.TrainingSessions.AsNoTracking();
 
-        // Trainers see only their assigned sessions; Admins see all
-        if (role == nameof(Role.Trainer))
+        if (role == Role.Trainer)
         {
             sessionsQuery = sessionsQuery.Where(x => x.TrainerId == userId);
         }

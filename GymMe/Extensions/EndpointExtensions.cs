@@ -1,5 +1,4 @@
 
-using GymMe.Features.Memberships.GetAllMembership;
 
 namespace GymMe.Extensions;
 

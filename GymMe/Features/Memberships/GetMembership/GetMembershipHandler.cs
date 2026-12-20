@@ -12,7 +12,7 @@ public sealed record MembershipResponse(
     bool IsActive
 );
 
-public class GetMembershipHandler(AppDbContext db)
+public sealed class GetMembershipHandler(AppDbContext db)
 {
     public async Task<Result<MembershipResponse>> HandleAsync(int id, CancellationToken ct = default)
     {

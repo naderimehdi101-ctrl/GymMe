@@ -1,4 +1,3 @@
-using GymMe.Features.Accounts.RegisterAndCreateMember;
 
 namespace GymMe.Features.Accounts.RegisterMember;
 

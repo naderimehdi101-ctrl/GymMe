@@ -7,7 +7,7 @@ public class IdempotencyCleanupService(
     private readonly TimeSpan _interval = TimeSpan.FromHours(1);
     private readonly TimeSpan _retentionPeriod = TimeSpan.FromHours(24);
 
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    protected override async Task ExecuteAsync(CancellationToken ct)
     {
         logger.LogInformation("IdempotencyCleanupService started.");
 
@@ -15,9 +15,9 @@ public class IdempotencyCleanupService(
 
         try
         {
-            while (await timer.WaitForNextTickAsync(stoppingToken))
+            while (await timer.WaitForNextTickAsync(ct))
             {
-                await CleanupExpiredRecordsAsync(stoppingToken);
+                await CleanupExpiredRecordsAsync(ct);
             }
         }
         catch (OperationCanceledException)
@@ -26,18 +26,18 @@ public class IdempotencyCleanupService(
         }
     }
 
-    public async Task CleanupExpiredRecordsAsync(CancellationToken stoppingToken)
+    public async Task CleanupExpiredRecordsAsync(CancellationToken ct)
     {
         try
         {
             await using var scope = scopeFactory.CreateAsyncScope();
-            var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
             var cutoff = DateTime.UtcNow - _retentionPeriod;
 
-            var deletedCount = await dbContext.IdempotencyRecords
+            var deletedCount = await db.IdempotencyRecords
                 .Where(r => r.ExpiresAt < cutoff)
-                .ExecuteDeleteAsync(stoppingToken);
+                .ExecuteDeleteAsync(ct);
 
             if (deletedCount > 0)
             {

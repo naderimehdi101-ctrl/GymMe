@@ -1,10 +1,18 @@
 
 namespace GymMe.Features.Accounts.RegisterTrainer;
 
-public sealed record RegisterTrainerRequest(string Email, string Password);
-public sealed record RegisterTrainerResponse(int ID, string Email, Role Role);
+public sealed record RegisterTrainerRequest(
+    string Email, 
+    string Password);
+    
+public sealed record RegisterTrainerResponse(
+    int ID, 
+    string Email, 
+    Role Role);
 
-public class RegisterTrainerHandler(AppDbContext db, IPasswordHasher<User> hasher)
+public sealed class RegisterTrainerHandler(
+    AppDbContext db, 
+    IPasswordHasher<User> hasher)
 {
     public async Task<Result<RegisterTrainerResponse>> HandleAsync(
         RegisterTrainerRequest request, 
@@ -27,6 +35,9 @@ public class RegisterTrainerHandler(AppDbContext db, IPasswordHasher<User> hashe
         db.Users.Add(user);
         await db.SaveChangesAsync(ct);
 
-        return Result.Ok(new RegisterTrainerResponse(user.Id, user.Email, user.Role));
+        return Result.Ok(new RegisterTrainerResponse(
+            user.Id, 
+            user.Email, 
+            user.Role));
     }
 }

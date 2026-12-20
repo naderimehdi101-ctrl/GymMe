@@ -10,13 +10,13 @@ public static class GetAllTrainingSessionEndpoint
             [AsParameters] PaginationQuery query,
             CancellationToken ct) =>
         {
-            var userIdClaim = user.FindFirstValue(ClaimTypes.NameIdentifier);
-            var role = user.FindFirstValue(ClaimTypes.Role);
+            var userId = user.GetUserId();
+            var role = user.GetRole();
 
-            if (!int.TryParse(userIdClaim, out var userId) || string.IsNullOrEmpty(role))
+            if (userId is null || role is null)
                 return Results.Unauthorized();
 
-            var result = await handler.HandleAsync(userId, role, query, ct);
+            var result = await handler.HandleAsync(userId.Value, role.Value, query, ct);
             if (result.IsFailed)
                 return result.ToProblemDetails();
 

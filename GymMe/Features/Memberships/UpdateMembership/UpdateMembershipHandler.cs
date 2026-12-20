@@ -6,7 +6,7 @@ public sealed record UpdateMembershipRequest(
     int DurationMonths
 );
 
-public class UpdateMembershipHandler(AppDbContext db)
+public sealed class UpdateMembershipHandler(AppDbContext db)
 {
     public async Task<Result> HandleAsync(
         int id,

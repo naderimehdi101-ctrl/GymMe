@@ -23,8 +23,7 @@ public sealed class IdempotencyFilter(AppDbContext db) : IEndpointFilter
 
         var key = keyValues.ToString().Trim();
 
-        var userIdClaim = httpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
-        int? userId = int.TryParse(userIdClaim, out var parseId) ? parseId : null;
+        int? userId = httpContext.User.GetUserId(); 
         var method = httpContext.Request.Method;
         var path = httpContext.Request.Path.Value ?? string.Empty;
         var requestHash = ComputeRequestHash(method, path, context.Arguments);
@@ -69,7 +68,7 @@ public sealed class IdempotencyFilter(AppDbContext db) : IEndpointFilter
             }
             catch (DbUpdateException)
             {
-                // Two identical requests raced at the exact same time; the first one already saved it.
+                
             }
         }
 

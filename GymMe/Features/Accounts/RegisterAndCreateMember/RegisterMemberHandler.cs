@@ -1,5 +1,3 @@
-using System.Transactions;
-using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace GymMe.Features.Accounts.RegisterAndCreateMember;
 
@@ -21,7 +19,9 @@ public sealed record RegisterAndCreateMemberResponse(
     string GymPlanName
     );
 
-public class RegisterAndCreateMemberHandler(AppDbContext db, IPasswordHasher<User> hasher)
+public sealed class RegisterAndCreateMemberHandler(
+    AppDbContext db, 
+    IPasswordHasher<User> hasher)
 {
     public async Task<Result<RegisterAndCreateMemberResponse>> HandleAsync(RegisterAndCreateMemberRequest request, CancellationToken ct)
     {
