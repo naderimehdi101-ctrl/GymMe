@@ -4,20 +4,20 @@ public static class CreatePlanEndpoint
 {
     public static void MapCreatePlanEndpoint(this IEndpointRouteBuilder app)
     {
-        app.MapPost("/plans", async 
+        app.MapPost("/plans", async
         (
-            CreatePlanRequest request, 
+            CreatePlanRequest request,
             CreatePlanHandler handler,
             IOutputCacheStore cache,
-            CancellationToken ct 
+            CancellationToken ct
             ) =>
         {
             var result = await handler.HandleAsync(request, ct);
-            if(result.IsFailed)
+            if (result.IsFailed)
                 return result.ToProblemDetails();
-                
-            await cache.EvictByTagAsync(CacheTags.Plans, ct);    
-                
+
+            await cache.EvictByTagAsync(CacheTags.Plans, ct);
+
             return Results.Created($"/plans/{result.Value.Id}", result.Value);
         })
         .AddEndpointFilter<ValidationFilter<CreatePlanRequest>>()

@@ -13,26 +13,26 @@ public sealed record MyProfileResponse(
 public sealed class GetMyProfileHandler(AppDbContext db)
 {
     public async Task<Result<MyProfileResponse>> HandleAsync(
-        int myId, 
+        int myId,
         CancellationToken ct = default)
-        {
-            var member = await db.Members
-                .AsNoTracking()
-                .Where(x => x.UserId == myId)
-                .Select(x => new MyProfileResponse(
-                    x.Id,
-                    x.Name,
-                    x.Age,
-                    x.GymPlanId,
-                    x.GymPlan.Name,
-                    x.GymPlan.Price,
-                    x.Version
-                ))
-                .FirstOrDefaultAsync(ct);
-                
-            if(member is null)
-                return Result.Fail<MyProfileResponse>(new NotFoundError("Member Profile", myId));
-                
-            return Result.Ok(member);    
-        }
+    {
+        var member = await db.Members
+            .AsNoTracking()
+            .Where(x => x.UserId == myId)
+            .Select(x => new MyProfileResponse(
+                x.Id,
+                x.Name,
+                x.Age,
+                x.GymPlanId,
+                x.GymPlan.Name,
+                x.GymPlan.Price,
+                x.Version
+            ))
+            .FirstOrDefaultAsync(ct);
+
+        if (member is null)
+            return Result.Fail<MyProfileResponse>(new NotFoundError("Member Profile", myId));
+
+        return Result.Ok(member);
+    }
 }

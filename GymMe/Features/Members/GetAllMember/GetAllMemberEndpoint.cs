@@ -5,7 +5,7 @@ public static class GetAllMembersEndpoint
 {
     public static void MapGetAllMembersEndpoint(this IEndpointRouteBuilder app)
     {
-        app.MapGet("/members", async 
+        app.MapGet("/members", async
         (
             GetAllMembersHandler handler,
             [AsParameters] PaginationQuery query,
@@ -13,9 +13,9 @@ public static class GetAllMembersEndpoint
             ) =>
         {
             var result = await handler.HandleAsync(query, ct);
-            if(result.IsFailed)
+            if (result.IsFailed)
                 return result.ToProblemDetails();
-                
+
             return Results.Ok(result.Value);
         })
         .CacheOutput(x => x.Expire(TimeSpan.FromSeconds(30)).Tag(CacheTags.Members))

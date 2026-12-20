@@ -3,6 +3,14 @@
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services
+    .AddOptions<JwtOptions>()
+    .BindConfiguration(JwtOptions.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
+builder.Services.AddSingleton<JwtSigningKeyProvider>();    
+
 builder.AddHealthChecks();
 
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite("Data Source=GymMe.db"));

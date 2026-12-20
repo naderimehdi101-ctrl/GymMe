@@ -4,20 +4,20 @@ public static class DeleteMembershipEndpoint
 {
     public static void MapDeleteMembershipEndpoint(this IEndpointRouteBuilder app)
     {
-        app.MapDelete("/membership/{id:int}", async 
+        app.MapDelete("/membership/{id:int}", async
         (
-            int id, 
+            int id,
             DeleteMembershipHandler handler,
             IOutputCacheStore cache,
-            CancellationToken ct 
+            CancellationToken ct
             ) =>
         {
             var result = await handler.HandleAsync(id, ct);
-            if(result.IsFailed)
+            if (result.IsFailed)
                 return result.ToProblemDetails();
-                
-            await cache.EvictByTagAsync(CacheTags.Memberships, ct);    
-                
+
+            await cache.EvictByTagAsync(CacheTags.Memberships, ct);
+
             return Results.Ok(new { Message = "Membership successfully removed!" });
         })
         .RequireAuthorization("Admin")

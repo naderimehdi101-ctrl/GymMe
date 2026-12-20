@@ -23,7 +23,7 @@ public sealed class IdempotencyFilter(AppDbContext db) : IEndpointFilter
 
         var key = keyValues.ToString().Trim();
 
-        int? userId = httpContext.User.GetUserId(); 
+        int? userId = httpContext.User.GetUserId();
         var method = httpContext.Request.Method;
         var path = httpContext.Request.Path.Value ?? string.Empty;
         var requestHash = ComputeRequestHash(method, path, context.Arguments);
@@ -68,7 +68,7 @@ public sealed class IdempotencyFilter(AppDbContext db) : IEndpointFilter
             }
             catch (DbUpdateException)
             {
-                
+
             }
         }
 

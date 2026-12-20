@@ -3,7 +3,7 @@ namespace GymMe.Models;
 
 public class TrainingSession
 {
-    public int Id { get; set; } 
+    public int Id { get; set; }
     public required int TrainerId { get; set; }
     public User Trainer { get; set; } = null!;
     public required int MemberId { get; set; }

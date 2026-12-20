@@ -5,9 +5,16 @@ public static class AuthenticationExtension
     public static WebApplicationBuilder AddAuthentication(this WebApplicationBuilder builder)
     {
         builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-        .AddJwtBearer(options =>
+        .AddJwtBearer();
+
+        builder.Services
+            .AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+            .Configure<IOptions<JwtOptions>, JwtSigningKeyProvider>(
+                (bearerOptions, jwtOptions, keyProvider) =>
         {
-            options.TokenValidationParameters = new()
+            var jwt = jwtOptions.Value;
+
+            bearerOptions.TokenValidationParameters = new()
             {
                 ValidateIssuer = true,
                 ValidateAudience = true,
@@ -15,10 +22,10 @@ public static class AuthenticationExtension
                 ValidateIssuerSigningKey = true,
                 ClockSkew = TimeSpan.Zero,
 
-                ValidIssuer = builder.Configuration["Jwt:Issuer"],
-                ValidAudience = builder.Configuration["Jwt:Audience"],
-                
-                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
+                ValidIssuer = jwt.Issuer,
+                ValidAudience = jwt.Audience,
+
+                IssuerSigningKey = keyProvider.SigningKey
             };
         });
         return builder;

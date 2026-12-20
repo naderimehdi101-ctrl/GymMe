@@ -15,7 +15,7 @@ public sealed class DeleteMembershipHandler(AppDbContext db)
 
         db.Memberships.Remove(foundMembership);
         await db.SaveChangesAsync(ct);
-        
+
         return Result.Ok();
     }
 }

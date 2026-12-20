@@ -1,8 +1,8 @@
 namespace GymMe.Features.GymPlans.GetAllPlans;
 
 public sealed record GymPlanResponse(
-    int Id, 
-    string Name, 
+    int Id,
+    string Name,
     decimal Price);
 
 public sealed class GetAllPlansHandler(AppDbContext db)
@@ -17,7 +17,7 @@ public sealed class GetAllPlansHandler(AppDbContext db)
             .OrderBy(x => x.Id)
             .Select(x => new GymPlanResponse(x.Id, x.Name, x.Price))
             .ToCursorPageAsync(query.LastId, query.PageSize, x => x.Id, ct);
-            
+
         return Result.Ok(pagedPlans);
     }
 }

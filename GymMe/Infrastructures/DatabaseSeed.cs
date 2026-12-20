@@ -1,7 +1,7 @@
 namespace GymMe.Infrastructures;
 
 public static class DatabaseSeedExtension
-{ 
+{
     public static async Task SeedDatabaseAsync(this WebApplication app)
     {
         await using var scope = app.Services.CreateAsyncScope();

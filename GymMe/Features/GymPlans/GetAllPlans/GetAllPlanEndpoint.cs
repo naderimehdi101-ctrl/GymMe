@@ -13,9 +13,9 @@ public static class GetAllPlansEndpoint
             ) =>
         {
             var result = await handler.HandleAsync(query, ct);
-            if(result.IsFailed)
+            if (result.IsFailed)
                 return result.ToProblemDetails();
-                
+
             return Results.Ok(result.Value);
         })
         .CacheOutput(x => x.Expire(TimeSpan.FromSeconds(30)).Tag(CacheTags.Plans))

@@ -2,24 +2,25 @@
 namespace GymMe.Features.Accounts.Login;
 
 public sealed record LoginRequest(
-    string Email, 
+    string Email,
     string Password);
-    
+
 public sealed record LoginResponse(
-    int Id, 
-    string Token, 
-    string Email, 
+    int Id,
+    string Token,
+    string Email,
     Role Role);
 
 public sealed class LoginHandler(
-    AppDbContext db, 
-    IPasswordHasher<User> hasher, 
-    IConfiguration configuration)
+    AppDbContext db,
+    IPasswordHasher<User> hasher,
+    IOptions<JwtOptions> jwtOptions,
+    JwtSigningKeyProvider signingKeyProvider)
 {
     public async Task<Result<LoginResponse>> HandleAsync(LoginRequest request)
     {
         var email = request.Email.ToLower().Trim();
-        
+
         var user = await db.Users.FirstOrDefaultAsync(x => x.Email == email);
         if (user is null)
             return Result.Fail<LoginResponse>("Invalid email or password");
@@ -31,20 +32,20 @@ public sealed class LoginHandler(
         var token = GenerateJwtToken(user);
 
         return Result.Ok(new LoginResponse(
-            user.Id, 
-            token, 
-            email, 
+            user.Id,
+            token,
+            email,
             user.Role));
     }
 
     private string GenerateJwtToken(User user)
     {
-        var jwtKey = configuration["Jwt:Key"] ?? throw new InvalidOperationException("Jwt key is missing");
-        var jwtIssuer = configuration["Jwt:Issuer"];
-        var jwtAudience = configuration["Jwt:Audience"];
+        var jwtKey = jwtOptions.Value.Key ?? throw new InvalidOperationException("Jwt:key is missing");
+        var jwtIssuer = jwtOptions.Value.Issuer;
+        var jwtAudience = jwtOptions.Value.Audience;
 
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));
-        var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+        var key = signingKeyProvider.SigningKey;
+        var credentials = signingKeyProvider.SigningCredentials;
 
         var claims = new[]
         {
@@ -57,7 +58,7 @@ public sealed class LoginHandler(
             issuer: jwtIssuer,
             audience: jwtAudience,
             claims: claims,
-            expires: DateTime.UtcNow.AddMinutes(60),
+            expires: DateTime.UtcNow.AddMinutes(jwtOptions.Value.ExpiryMinutes),
             signingCredentials: credentials
         );
 

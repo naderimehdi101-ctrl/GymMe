@@ -18,9 +18,9 @@ public static class MigrateAndDeletePlanEndpoint
                     return result.ToProblemDetails();
 
                 await cache.EvictByTagsAsync(
-                    ct, 
-                    CacheTags.Plans, 
-                    CacheTags.Members, 
+                    ct,
+                    CacheTags.Plans,
+                    CacheTags.Members,
                     CacheTags.Memberships);
 
                 return Results.NoContent();

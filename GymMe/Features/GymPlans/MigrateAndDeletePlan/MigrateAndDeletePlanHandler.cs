@@ -4,7 +4,7 @@ namespace GymMe.Features.GymPlans.MigrateAndDeletePlan;
 public sealed class MigrateAndDeletePlanHandler(AppDbContext db)
 {
     public async Task<Result> HandleAsync(
-        int oldPlanId, 
+        int oldPlanId,
         int targetPlanId)
     {
         if (oldPlanId == targetPlanId)

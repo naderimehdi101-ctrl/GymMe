@@ -1,16 +1,16 @@
 namespace GymMe.Features.Members.CreateMember;
 
 public sealed record CreateMemberRequest(
-    string Name, 
-    DateOnly DateOfBirth, 
+    string Name,
+    DateOnly DateOfBirth,
     int GymPlanId);
-    
+
 public sealed record MemberResponse(
-    int Id, 
-    string Name, 
-    int Age, 
-    int GymPlanId, 
-    string GymPlanName, 
+    int Id,
+    string Name,
+    int Age,
+    int GymPlanId,
+    string GymPlanName,
     decimal GymPlanPrice);
 
 public sealed class CreateMemberHandler(AppDbContext db)

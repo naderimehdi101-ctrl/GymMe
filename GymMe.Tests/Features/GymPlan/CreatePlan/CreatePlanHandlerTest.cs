@@ -7,7 +7,7 @@ public class CreatePlanHandlerTest
     [Fact]
     public async Task HandleAsync_ValidRequest_SavesAndReturnsSuccess()
     {
-        var(connection, db) = await TestDbHelper.CreateAppDbContextAsync();
+        var (connection, db) = await TestDbHelper.CreateAppDbContextAsync();
         await using var _ = db;
         await using var __ = connection;
 

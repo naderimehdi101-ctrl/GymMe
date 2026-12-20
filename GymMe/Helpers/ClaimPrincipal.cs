@@ -10,10 +10,10 @@ public static class ClaimPrincipal
     {
         var raw = user.FindFirstValue(ClaimTypes.NameIdentifier) ??
         user.FindFirstValue(JwtRegisteredClaimNames.Sub);
-            return int.TryParse(raw, out var id) ? id : null;
+        return int.TryParse(raw, out var id) ? id : null;
     }
-    
+
     public static Role? GetRole(this ClaimsPrincipal user) =>
-        Enum.TryParse<Role>(user.FindFirstValue(ClaimTypes.Role), 
+        Enum.TryParse<Role>(user.FindFirstValue(ClaimTypes.Role),
         out var role) ? role : null;
 }

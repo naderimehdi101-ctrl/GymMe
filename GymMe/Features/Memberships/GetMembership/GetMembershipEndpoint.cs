@@ -4,17 +4,17 @@ public static class GetMembershipEndpoint
 {
     public static void MapGetMembershipEndpoint(this IEndpointRouteBuilder app)
     {
-        app.MapGet("/memberships/{id:int}", async 
+        app.MapGet("/memberships/{id:int}", async
         (
-            int id, 
-            GetMembershipHandler handler, 
+            int id,
+            GetMembershipHandler handler,
             CancellationToken ct
             ) =>
         {
             var result = await handler.HandleAsync(id, ct);
-            if(result.IsFailed)
+            if (result.IsFailed)
                 return result.ToProblemDetails();
-                
+
             return Results.Ok(result.Value);
         })
         .RequireAuthorization("Admin")

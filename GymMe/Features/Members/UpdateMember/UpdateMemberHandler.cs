@@ -1,27 +1,27 @@
 namespace GymMe.Features.Members.UpdateMember;
 
 public sealed record UpdateMemberRequest(
-    string Name, 
-    DateOnly DateOfBirth, 
-    int GymPlanId, 
+    string Name,
+    DateOnly DateOfBirth,
+    int GymPlanId,
     Guid Version);
 
 public sealed class UpdateMemberHandler(AppDbContext db)
 {
     public async Task<Result> HandleAsync(
-        int id, 
+        int id,
         UpdateMemberRequest request,
         CancellationToken ct)
     {
         var foundMember = await db.Members.FindAsync(id);
         if (foundMember is null)
             return Result.Fail(new NotFoundError("Member", id));
-            
+
         var plan = await db.Plans.FindAsync(request.GymPlanId);
         if (plan is null)
             return Result.Fail(new NotFoundError("Plan", request.GymPlanId));
-            
-        db.Entry(foundMember).Property(x => x.Version).OriginalValue = request.Version;    
+
+        db.Entry(foundMember).Property(x => x.Version).OriginalValue = request.Version;
 
         foundMember.Name = request.Name;
         foundMember.DateOfBirth = request.DateOfBirth;
@@ -29,7 +29,7 @@ public sealed class UpdateMemberHandler(AppDbContext db)
         foundMember.Version = Guid.NewGuid();
 
         await db.SaveChangesAsync(ct);
-        
+
         return Result.Ok();
     }
 }

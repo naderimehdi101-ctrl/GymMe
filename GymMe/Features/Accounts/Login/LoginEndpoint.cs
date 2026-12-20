@@ -6,13 +6,13 @@ public static class LoginEndpoint
     public static void MapLoginEndpoint(this IEndpointRouteBuilder app)
     {
         app.MapPost("/accounts/login", async (
-            LoginRequest request, 
+            LoginRequest request,
             LoginHandler handler) =>
         {
             var result = await handler.HandleAsync(request);
-            if(result.IsFailed)
+            if (result.IsFailed)
                 return result.ToProblemDetails();
-                
+
             return Results.Ok(result.Value);
         })
         .RequireRateLimiting(RateLimitingPolicies.AuthStrict)

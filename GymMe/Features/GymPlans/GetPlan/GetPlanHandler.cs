@@ -1,15 +1,15 @@
 namespace GymMe.Features.GymPlans.GetPlan;
 
 public sealed record GymPlanResponse(
-    int Id, 
-    string Name, 
-    decimal Price, 
+    int Id,
+    string Name,
+    decimal Price,
     Guid Version);
 
 public sealed class GetPlanHandler(AppDbContext db)
 {
     public async Task<Result<GymPlanResponse>> HandleAsync(
-        int id, 
+        int id,
         CancellationToken ct = default)
     {
         var gymPlan = await db.Plans
@@ -22,7 +22,7 @@ public sealed class GetPlanHandler(AppDbContext db)
             x.Version
         ))
         .FirstOrDefaultAsync(ct);
-        
+
         if (gymPlan is null)
             return Result.Fail<GymPlanResponse>(new NotFoundError("Plan", id));
 

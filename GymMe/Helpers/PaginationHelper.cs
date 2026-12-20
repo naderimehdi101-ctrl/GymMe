@@ -24,19 +24,19 @@ public static class PaginationHelper
         pageSize = Math.Min(pageSize, maxPageSize);
 
         var items = await query.Take(pageSize + 1).ToListAsync(ct);
-        
+
         bool hasNextPage = items.Count > pageSize;
-        
-        if(hasNextPage)
+
+        if (hasNextPage)
             items.RemoveAt(items.Count - 1);
-            
+
         int? nextCursor = hasNextPage ? IdSelector(items[^1]) : null;
-        
+
         return new CursorPagedResponse<T>(
             items,
             nextCursor,
             hasNextPage
-        );   
+        );
     }
 }
 

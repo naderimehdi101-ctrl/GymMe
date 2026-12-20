@@ -9,7 +9,7 @@ public static class GetMyProfileEndpoint
             GetMyProfileHandler handler,
             CancellationToken ct) =>
         {
-            var userId = user.GetUserId() ;
+            var userId = user.GetUserId();
             if (userId is null)
                 return Results.Unauthorized();
 

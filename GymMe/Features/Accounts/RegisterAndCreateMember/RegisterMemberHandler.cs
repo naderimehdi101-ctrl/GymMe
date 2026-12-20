@@ -20,7 +20,7 @@ public sealed record RegisterAndCreateMemberResponse(
     );
 
 public sealed class RegisterAndCreateMemberHandler(
-    AppDbContext db, 
+    AppDbContext db,
     IPasswordHasher<User> hasher)
 {
     public async Task<Result<RegisterAndCreateMemberResponse>> HandleAsync(RegisterAndCreateMemberRequest request, CancellationToken ct)
@@ -46,7 +46,7 @@ public sealed class RegisterAndCreateMemberHandler(
             };
 
             user.PasswordHash = hasher.HashPassword(user, request.Password);
-            
+
             db.Users.Add(user);
             await db.SaveChangesAsync(ct);
 
@@ -57,10 +57,10 @@ public sealed class RegisterAndCreateMemberHandler(
                 GymPlanId = request.GymPlanId,
                 UserId = user.Id
             };
-            
+
             db.Members.Add(member);
             await db.SaveChangesAsync(ct);
-            
+
             await transaction.CommitAsync();
 
             return Result.Ok(new RegisterAndCreateMemberResponse(

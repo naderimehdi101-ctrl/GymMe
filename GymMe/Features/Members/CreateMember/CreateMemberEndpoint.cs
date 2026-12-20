@@ -4,20 +4,20 @@ public static class CreateMemberEndpoint
 {
     public static void MapCreateMemberEndpoint(this IEndpointRouteBuilder app)
     {
-        app.MapPost("/members", async 
+        app.MapPost("/members", async
         (
-            CreateMemberRequest request, 
+            CreateMemberRequest request,
             CreateMemberHandler handler,
             IOutputCacheStore cache,
-            CancellationToken ct 
+            CancellationToken ct
             ) =>
         {
             var result = await handler.HandleAsync(request, ct);
-            if(result.IsFailed)
+            if (result.IsFailed)
                 return result.ToProblemDetails();
-                
-            await cache.EvictByTagAsync(CacheTags.Members, ct);    
-                
+
+            await cache.EvictByTagAsync(CacheTags.Members, ct);
+
             return Results.Created($"/members/{result.Value.Id}", result.Value);
         })
         .RequireAuthorization("Admin")

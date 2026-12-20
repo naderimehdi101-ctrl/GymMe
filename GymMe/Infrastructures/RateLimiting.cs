@@ -1,5 +1,5 @@
 
-using RequiredAttribute = 
+using RequiredAttribute =
 System.ComponentModel.DataAnnotations.RequiredAttribute;
 
 namespace GymMe.Infrastructures;
@@ -9,11 +9,11 @@ public sealed class PolicySettings
     [Range(1, int.MaxValue,
     ErrorMessage = "Permit limit must be atleast 1!")]
     public int PermitLimit { get; init; }
-    
+
     [Range(1, int.MaxValue,
     ErrorMessage = "Window seconds must be atleast 1 sec!")]
     public int WindowSecond { get; init; }
-    
+
     [Range(0, int.MaxValue,
     ErrorMessage = "Queuelimit cannot be negative!")]
     public int QueueLimit { get; init; }
@@ -22,7 +22,7 @@ public sealed class PolicySettings
 public sealed class RateLimitOptions
 {
     public const string SectionName = "RateLimiting";
-    
+
     [Required]
     [ValidateObjectMembers]
     public PolicySettings AuthStrict { get; init; } = new()
@@ -55,7 +55,7 @@ internal static class RateLimitPartitionKey
     public static string ForUserOrIp(HttpContext httpContext)
     {
         var userId = httpContext.User.GetUserId();
-        if(userId is null)
+        if (userId is null)
             return $"user ID: {userId}";
 
         var ip = httpContext.Connection.RemoteIpAddress;

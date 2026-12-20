@@ -25,10 +25,10 @@ public static class ResultExtensions
         {
             ["errors"] = result.Errors.Select(e => e.Message).ToArray()
         });
-    }    
+    }
 }
 
-public sealed class NotFoundError(string entity, object id) : 
+public sealed class NotFoundError(string entity, object id) :
         Error($"{entity} with ID '{id}' was not found.");
 
 public sealed class ConflictError(string message) : Error(message);

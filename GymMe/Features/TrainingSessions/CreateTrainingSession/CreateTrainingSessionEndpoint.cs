@@ -16,7 +16,7 @@ public static class CreateTrainingSessionEndpoint
             var trainerId = user.GetUserId();
             if (trainerId is null)
                 return Results.Unauthorized();
-                
+
             var result = await handler.HandleAsync(trainerId.Value, request, ct);
             if (result.IsFailed)
                 return result.ToProblemDetails();

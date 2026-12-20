@@ -6,15 +6,15 @@ public static class GetMemberEndpoint
     {
         app.MapGet("/members/{id:int}", async
         (
-            int id, 
-            GetMemberHandler handler, 
+            int id,
+            GetMemberHandler handler,
             CancellationToken ct
             ) =>
         {
             var result = await handler.HandleAsync(id, ct);
-            if(result.IsFailed)
+            if (result.IsFailed)
                 return result.ToProblemDetails();
-                
+
             return Results.Ok(result.Value);
         })
         .RequireAuthorization("Admin")

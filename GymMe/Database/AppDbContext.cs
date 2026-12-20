@@ -12,17 +12,17 @@ public class AppDbContext : DbContext
 
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {
-        
+
     }
-    
+
     /*Why its protected:
     so that OnModelCreating shoulf be only inheritable by
     DbContext and classes that inherits DbContext*/
-    
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        
+
         // Member
         modelBuilder.Entity<Member>()
             .HasOne(x => x.GymPlan)
@@ -55,17 +55,17 @@ public class AppDbContext : DbContext
             .OnDelete(DeleteBehavior.Restrict);
         modelBuilder.Entity<TrainingSession>()
             .Property(x => x.Status)
-            .HasConversion<string>(); 
+            .HasConversion<string>();
         modelBuilder.Entity<TrainingSession>()
             .HasOne(x => x.Member)
             .WithMany()
             .HasForeignKey(x => x.MemberId)
-            .OnDelete(DeleteBehavior.Restrict);  
+            .OnDelete(DeleteBehavior.Restrict);
         //Idempotency records
         modelBuilder.Entity<IdempotencyRecord>()
             .HasIndex(x => new { x.Key, x.UserId })
             .IsUnique();
         modelBuilder.Entity<IdempotencyRecord>()
-            .HasIndex(x => x.ExpiresAt);  
-    } 
+            .HasIndex(x => x.ExpiresAt);
+    }
 }

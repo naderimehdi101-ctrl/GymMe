@@ -9,7 +9,7 @@ public sealed record TrainingSessionRequest(
     );
 
 public sealed record TrainingSessionResponse(
-    int Id, 
+    int Id,
     int TrainerId,
     int MemberId,
     string MemberName,
@@ -27,29 +27,29 @@ public sealed class CreateTrainingSessionHandler(AppDbContext db)
         CancellationToken ct)
     {
         var newEnd = request.ScheduleAt.AddMinutes(request.SessionDuration);
-        
+
         var trainer = await db.Users.FirstOrDefaultAsync(x => x.Id == trainerId && x.Role == Role.Trainer);
-        if(trainer is null)
+        if (trainer is null)
             return Result.Fail<TrainingSessionResponse>(new NotFoundError("Trainer", trainerId));
-        
+
         var member = await db.Members.FindAsync([request.MemberId], ct);
-        if(member is null)
+        if (member is null)
             return Result.Fail<TrainingSessionResponse>(new NotFoundError("Member", request.MemberId));
-            
+
         var hasMembership = await db.Memberships
         .Where(x => x.MemberId == member.Id)
         .AnyAsync(x => x.EndDate >= DateOnly.FromDateTime(DateTime.UtcNow), ct);
-        if(!hasMembership)
+        if (!hasMembership)
             return Result.Fail<TrainingSessionResponse>(new ConflictError("Member has no active membership!"));
-            
+
         var hasSessionConflict = await db.TrainingSessions
-            .Where(x => (x.TrainerId == trainerId || x.MemberId == request.MemberId)&& x.Status == Status.Scheduled)
-            .AnyAsync(existing => existing.ScheduleAt < newEnd && existing.EndTime > request.ScheduleAt, ct);   
-        
-        if(hasSessionConflict)
+            .Where(x => (x.TrainerId == trainerId || x.MemberId == request.MemberId) && x.Status == Status.Scheduled)
+            .AnyAsync(existing => existing.ScheduleAt < newEnd && existing.EndTime > request.ScheduleAt, ct);
+
+        if (hasSessionConflict)
             return Result.Fail<TrainingSessionResponse>(new ConflictError
                 ("The trainer or member already has a scheduled session overlapping this time slot!"));
-               
+
         var newSession = new TrainingSession
         {
             TrainerId = trainerId,
@@ -59,7 +59,7 @@ public sealed class CreateTrainingSessionHandler(AppDbContext db)
             EndTime = newEnd,
             FocusArea = request.FocusArea
         };
-        
+
         db.TrainingSessions.Add(newSession);
         await db.SaveChangesAsync(ct);
 

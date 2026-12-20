@@ -1,12 +1,12 @@
 namespace GymMe.Features.GymPlans.CreatePlan;
 
 public sealed record CreatePlanRequest(
-    string Name, 
+    string Name,
     decimal Price);
-    
+
 public sealed record GymPlanResponse(
-    int Id, 
-    string Name, 
+    int Id,
+    string Name,
     decimal Price);
 
 public sealed class CreatePlanHandler(AppDbContext db)
@@ -25,8 +25,8 @@ public sealed class CreatePlanHandler(AppDbContext db)
         await db.SaveChangesAsync(ct);
 
         return Result.Ok(new GymPlanResponse(
-            newGymPlan.Id, 
-            newGymPlan.Name, 
+            newGymPlan.Id,
+            newGymPlan.Name,
             newGymPlan.Price));
     }
 }

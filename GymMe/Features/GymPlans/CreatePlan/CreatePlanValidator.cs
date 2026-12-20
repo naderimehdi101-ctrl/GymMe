@@ -9,5 +9,5 @@ public sealed class CreatePlanValidator : AbstractValidator<CreatePlanRequest>
 
         RuleFor(x => x.Price)
             .ValidPlanPrice();
-    }        
+    }
 }

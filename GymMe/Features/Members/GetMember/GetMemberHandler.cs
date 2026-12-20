@@ -2,12 +2,12 @@ namespace GymMe.Features.Members.GetMember;
 
 public sealed record MemberResponse
 (
-    int Id, 
-    string Name, 
-    int Age, 
-    int GymPlanId, 
-    string GymPlanName, 
-    decimal GymPlanPrice, 
+    int Id,
+    string Name,
+    int Age,
+    int GymPlanId,
+    string GymPlanName,
+    decimal GymPlanPrice,
     Guid Version);
 
 public sealed class GetMemberHandler(AppDbContext db)
