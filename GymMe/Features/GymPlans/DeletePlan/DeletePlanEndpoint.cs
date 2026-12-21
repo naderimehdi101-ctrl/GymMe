@@ -1,8 +1,8 @@
 namespace GymMe.Features.GymPlans.DeletePlan;
 
-public static class DeletePlanEndpoint
+public sealed class DeletePlanEndpoint : IEndpoint
 {
-    public static void MapDeletePlanEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapDelete("/plans/{id:int}", async
         (

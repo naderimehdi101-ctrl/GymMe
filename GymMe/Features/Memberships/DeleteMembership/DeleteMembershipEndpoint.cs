@@ -1,16 +1,14 @@
 namespace GymMe.Features.Memberships.DeleteMembership;
 
-public static class DeleteMembershipEndpoint
+public sealed class DeleteMembershipEndpoint : IEndpoint
 {
-    public static void MapDeleteMembershipEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapDelete("/membership/{id:int}", async
-        (
+        app.MapDelete("/membership/{id:int}", async (
             int id,
             DeleteMembershipHandler handler,
             IOutputCacheStore cache,
-            CancellationToken ct
-            ) =>
+            CancellationToken ct) =>
         {
             var result = await handler.HandleAsync(id, ct);
             if (result.IsFailed)

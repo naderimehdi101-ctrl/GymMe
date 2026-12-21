@@ -1,48 +1,37 @@
-
+using System.Reflection;
 
 namespace GymMe.Extensions;
 
+public interface IEndpoint
+{
+    static abstract void MapEndpoint(IEndpointRouteBuilder app);
+}
+
 public static class EndpointExtensions
 {
-    public static IEndpointRouteBuilder MapAppEndpoints(this IEndpointRouteBuilder app)
+    public static IEndpointRouteBuilder MapEndpoints(
+        this IEndpointRouteBuilder app,
+        Assembly? assembly = null)
     {
-        // Account Endpoints
-        app.MapRegisterAndCreateMemberEndpoint();
-        app.MapRegisterTrainerEndpoint();
-        app.MapLoginEndpoint();
+        var targetAssembly = assembly ?? Assembly.GetExecutingAssembly();
 
-        // Gymplan Endpoints
-        app.MapCreatePlanEndpoint();
-        app.MapDeletePlanEndpoint();
-        app.MapGetAllPlansEndpoint();
-        app.MapGetPlanEndpoint();
-        app.MapUpdatePlanEndpoint();
-        app.MapMigrateAndDeletePlanEndpoint();
+        var endpointTypes = targetAssembly
+            .GetTypes()
+            .Where(t =>
+                t is { IsAbstract: false, IsInterface: false } &&
+                t.IsAssignableTo(typeof(IEndpoint)));
 
-        // Member Endpoints
-        app.MapCreateMemberEndpoint();
-        app.MapDeleteMemberEndpoint();
-        app.MapGetAllMembersEndpoint();
-        app.MapGetMemberEndpoint();
-        app.MapUpdateMemberEndpoint();
+        foreach (var type in endpointTypes)
+        {
+            var method = type.GetMethod(
+                nameof(IEndpoint.MapEndpoint),
+                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static,
+                binder: null,
+                types: [typeof(IEndpointRouteBuilder)],
+                modifiers: null);
 
-        // Membership Endpoints
-        app.MapCreateMembershipEndpoint();
-        app.MapDeleteMembershipEndpoint();
-        app.MapGetMembershipEndpoint();
-        app.MapGetAllMembershipEndpoint();
-        app.MapUpdateMembershipEndpoint();
-
-        // Training Sessions Endpoints
-        app.MapCreateTrainingSessionEndpoint();
-        app.MapGetTrainingSessionEndpoint();
-        app.MapGetAllTrainingSessionEndpoint();
-        app.MapDeleteTrainingSessionEndpoint();
-        app.MapUpdateTrainingSessionEndpoint();
-
-
-        // My Profile Endpoints
-        app.MapGetMyProfileEndpoint();
+            method?.Invoke(null, [app]);
+        }
 
         return app;
     }

@@ -1,17 +1,15 @@
 namespace GymMe.Features.GymPlans.UpdatePlan;
 
-public static class UpdatePlanEndpoint
+public sealed class UpdatePlanEndpoint : IEndpoint
 {
-    public static void MapUpdatePlanEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapPut("/plans/{id:int}", async
-        (
+        app.MapPut("/plans/{id:int}", async (
             int id,
             UpdatePlanRequest request,
             UpdatePlanHandler handler,
             IOutputCacheStore cache,
-            CancellationToken ct
-            ) =>
+            CancellationToken ct) =>
         {
             var result = await handler.HandleAsync(id, request, ct);
             if (result.IsFailed)

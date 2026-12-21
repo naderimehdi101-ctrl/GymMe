@@ -1,9 +1,9 @@
 
 namespace GymMe.Features.Accounts.RegisterMember;
 
-public static class RegisterAndCreateMemberEndpoint
+public sealed class RegisterAndCreateMemberEndpoint : IEndpoint
 {
-    public static void MapRegisterAndCreateMemberEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapPost("/accounts/register-member-profile", async
         (

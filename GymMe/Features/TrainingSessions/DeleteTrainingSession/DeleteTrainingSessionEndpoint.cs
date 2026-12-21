@@ -1,8 +1,8 @@
 namespace GymMe.Features.TrainingSessions.DeleteTrainingSession;
 
-public static class DeleteTrainingSessionEndpoint
+public sealed class DeleteTrainingSessionEndpoint : IEndpoint
 {
-    public static void MapDeleteTrainingSessionEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapDelete("/sessions/{id:int}", async (
             int id,

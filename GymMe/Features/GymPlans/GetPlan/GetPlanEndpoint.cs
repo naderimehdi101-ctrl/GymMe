@@ -1,15 +1,13 @@
 namespace GymMe.Features.GymPlans.GetPlan;
 
-public static class GetPlanEndpoint
+public sealed class GetPlanEndpoint : IEndpoint
 {
-    public static void MapGetPlanEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapGet("/plans/{id:int}", async
-        (
+        app.MapGet("/plans/{id:int}", async (
             int id,
             GetPlanHandler handler,
-            CancellationToken ct
-            ) =>
+            CancellationToken ct) =>
         {
             var result = await handler.HandleAsync(id, ct);
             if (result.IsFailed)

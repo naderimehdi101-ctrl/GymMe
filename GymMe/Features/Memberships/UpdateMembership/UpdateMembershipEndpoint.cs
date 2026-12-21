@@ -1,8 +1,8 @@
 namespace GymMe.Features.Memberships.UpdateMembership;
 
-public static class UpdateMembershipEndpoint
+public sealed class UpdateMembershipEndpoint : IEndpoint
 {
-    public static void MapUpdateMembershipEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapPut("/memberships/{id:int}", async (
             int id,

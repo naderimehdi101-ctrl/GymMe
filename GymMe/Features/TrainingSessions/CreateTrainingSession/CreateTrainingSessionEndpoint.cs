@@ -1,12 +1,10 @@
-
 namespace GymMe.Features.TrainingSessions.CreateTrainingSession;
 
-public static class CreateTrainingSessionEndpoint
+public sealed class CreateTrainingSessionEndpoint : IEndpoint
 {
-    public static void MapCreateTrainingSessionEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapPost("/session", async
-        (
+        app.MapPost("/session", async (
             ClaimsPrincipal user,
             TrainingSessionRequest request,
             CreateTrainingSessionHandler handler,

@@ -1,14 +1,10 @@
-
-
-
 namespace GymMe.Features.Memberships.CreateMembership;
 
-public static class CreateMembershipEndpoint
+public sealed class CreateMembershipEndpoint : IEndpoint
 {
-    public static void MapCreateMembershipEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapPost("/memberships", async
-        (
+        app.MapPost("/memberships", async (
             CreateMembershipRequest request,
             CreateMembershipHandler handler,
             IOutputCacheStore cache,

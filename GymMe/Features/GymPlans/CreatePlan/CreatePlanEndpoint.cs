@@ -1,8 +1,8 @@
 namespace GymMe.Features.GymPlans.CreatePlan;
 
-public static class CreatePlanEndpoint
+public sealed class CreatePlanEndpoint : IEndpoint
 {
-    public static void MapCreatePlanEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapPost("/plans", async
         (

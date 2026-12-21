@@ -1,8 +1,8 @@
 namespace GymMe.Features.TrainingSessions.UpdateTrainingSession;
 
-public static class UpdateTrainingSessionEndpoint
+public sealed class UpdateTrainingSessionEndpoint : IEndpoint
 {
-    public static void MapUpdateTrainingSessionEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapPut("/sessions/{id:int}", async (
             int id,

@@ -51,7 +51,7 @@ app.UseAuthentication();
 app.UseRateLimiter();
 app.UseAuthorization();
 
-app.MapAppEndpoints();
+app.MapEndpoints(typeof(Program).Assembly);
 
 app.MapHealthEndpoints();
 

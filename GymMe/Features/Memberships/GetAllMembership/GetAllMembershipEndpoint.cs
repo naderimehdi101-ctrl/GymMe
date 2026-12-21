@@ -1,16 +1,13 @@
-
 namespace GymMe.Features.Memberships.GetAllMembership;
 
-public static class GetAllMembershipEndpoint
+public sealed class GetAllMembershipEndpoint : IEndpoint
 {
-    public static void MapGetAllMembershipEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapGet("/membership", async
-        (
+        app.MapGet("/membership", async (
             GetAllMembershipHandler handler,
             [AsParameters] PaginationQuery query,
-            CancellationToken ct
-            ) =>
+            CancellationToken ct) =>
         {
             var result = await handler.HandleAsync(query, ct);
             if (result.IsFailed)

@@ -1,15 +1,13 @@
 namespace GymMe.Features.Members.GetMember;
 
-public static class GetMemberEndpoint
+public sealed class GetMemberEndpoint : IEndpoint
 {
-    public static void MapGetMemberEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapGet("/members/{id:int}", async
-        (
+        app.MapGet("/members/{id:int}", async (
             int id,
             GetMemberHandler handler,
-            CancellationToken ct
-            ) =>
+            CancellationToken ct) =>
         {
             var result = await handler.HandleAsync(id, ct);
             if (result.IsFailed)

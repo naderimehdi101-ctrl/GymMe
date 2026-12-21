@@ -1,17 +1,15 @@
 namespace GymMe.Features.Members.UpdateMember;
 
-public static class UpdateMemberEndpoint
+public sealed class UpdateMemberEndpoint : IEndpoint
 {
-    public static void MapUpdateMemberEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapPut("/members/{id:int}", async
-        (
+        app.MapPut("/members/{id:int}", async (
             int id,
             UpdateMemberRequest request,
             UpdateMemberHandler handler,
             IOutputCacheStore cache,
-            CancellationToken ct
-            ) =>
+            CancellationToken ct) =>
         {
             var result = await handler.HandleAsync(id, request, ct);
             if (result.IsFailed)

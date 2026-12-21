@@ -1,8 +1,8 @@
 namespace GymMe.Features.Accounts.RegisterTrainer;
 
-public static class RegisterTrainerEndpoint
+public sealed class RegisterTrainerEndpoint : IEndpoint
 {
-    public static void MapRegisterTrainerEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapPost("/accounts/trainer", async (
             RegisterTrainerRequest request,

@@ -1,8 +1,8 @@
 namespace GymMe.Features.TrainingSessions.GetAllTrainingSessions;
 
-public static class GetAllTrainingSessionEndpoint
+public sealed class GetAllTrainingSessionEndpoint : IEndpoint
 {
-    public static void MapGetAllTrainingSessionEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapGet("/sessions", async (
             ClaimsPrincipal user,

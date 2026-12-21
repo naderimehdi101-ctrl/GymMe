@@ -1,9 +1,9 @@
 
 namespace GymMe.Features.Accounts.Login;
 
-public static class LoginEndpoint
+public sealed class LoginEndpoint : IEndpoint
 {
-    public static void MapLoginEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapPost("/accounts/login", async (
             LoginRequest request,

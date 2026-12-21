@@ -1,9 +1,9 @@
 
 namespace GymMe.Features.GymPlans.GetAllPlans;
 
-public static class GetAllPlansEndpoint
+public sealed class GetAllPlansEndpoint : IEndpoint
 {
-    public static void MapGetAllPlansEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapGet("/plans", async
         (

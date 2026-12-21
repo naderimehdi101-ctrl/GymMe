@@ -1,8 +1,8 @@
 namespace GymMe.Features.MyProfile.GetMyProfile;
 
-public static class GetMyProfileEndpoint
+public sealed class GetMyProfileEndpoint : IEndpoint
 {
-    public static void MapGetMyProfileEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapGet("/members/me", async (
             ClaimsPrincipal user,

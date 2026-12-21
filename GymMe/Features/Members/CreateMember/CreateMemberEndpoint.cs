@@ -1,16 +1,14 @@
 namespace GymMe.Features.Members.CreateMember;
 
-public static class CreateMemberEndpoint
+public sealed class CreateMemberEndpoint : IEndpoint
 {
-    public static void MapCreateMemberEndpoint(this IEndpointRouteBuilder app)
+    public static void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapPost("/members", async
-        (
+        app.MapPost("/members", async (
             CreateMemberRequest request,
             CreateMemberHandler handler,
             IOutputCacheStore cache,
-            CancellationToken ct
-            ) =>
+            CancellationToken ct) =>
         {
             var result = await handler.HandleAsync(request, ct);
             if (result.IsFailed)
