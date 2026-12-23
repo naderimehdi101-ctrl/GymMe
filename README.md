@@ -1,14 +1,16 @@
 # GymMe 🏋️‍♂️
 
-A modern backend API for gym management built with **.NET Core Minimal APIs**, **Entity Framework Core**, **FluentValidation**, and a clean **Vertical Slices (Feature-First) Architecture**.
+A modern backend API for Gym Management built with **.NET Core Minimal APIs**, **Entity Framework Core**, **FluentValidation**, and a clean **Vertical Slices (Feature-First) Architecture**.
 
 ---
 
 ## 📂 Project Directory Structure
 
+# Main Project (GymMe)
+
 ```text
 
-GYMME (Solution)
+GymMe (Solution)
 ├── GymMe (Project)
 │   ├── BackgroundServices/
 │   │   ├── IdempotencyCleanUp.cs
@@ -78,32 +80,39 @@ GYMME (Solution)
 │   ├── appsettings.Development.json
 │   ├── GymMe.csproj
 │   └── Program.cs
-├── GymMe.Tests (Project)
-│   ├── BackgroundServices/
-│   │   └── IdempotencyCleanUpServiceTests.cs
-│   ├── Extensions/
-│   │   └── ValidationExtension.Tests.cs
-│   ├── Features/
-│   │   └── GymPlan/
-│   │       └── CreatePlanHandlerTest.cs
-│   ├── Helpers/
-│   │   ├── PaginationHelperTests.cs
-│   │   └── TestDbHelper.cs
-│   ├── Models/
-│   │   ├── MemberTests.cs
-│   │   └── MembershipTests.cs
-│   ├── GlobalUsings.cs
-│   └── GymMe.Tests.csproj
 ├── dotnet-tools.json
 ├── GymMe.slnx
 └── README.md
 
 
 
+```
 
+# Test Project (GymMe.Tests)
+
+
+```text
+
+GymMe.Tests (Project)
+├── BackgroundServices/
+│   └── IdempotencyCleanUpServiceTests.cs
+├── Extensions/
+│   └── ValidationExtension.Tests.cs
+├── Features/
+│   └── GymPlan/
+│       └── CreatePlanHandlerTest.cs
+├── Helpers/
+│   ├── PaginationHelperTests.cs
+│   └── TestDbHelper.cs
+├── Models/
+│   ├── MemberTests.cs
+│   └── MembershipTests.cs
+├── GlobalUsings.cs
+└── GymMe.Tests.csproj
 
 ```
 
+    
 ---
 
 
