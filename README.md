@@ -102,12 +102,14 @@ GymMe (Solution)
 
 GymMe.Tests (Project)
 ├── BackgroundServices/
-│   └── IdempotencyCleanUpServiceTests.cs
+│   └── IdempotencyCleanupServiceTests.cs
 ├── Extensions/
 │   └── ValidationExtension.Tests.cs
 ├── Features/
-│   └── GymPlan/
-│       └── CreatePlanHandlerTest.cs
+│   ├── GymPlan/
+│   │   └── CreatePlanHandlerTest.cs
+│   └── TrainingSessions/
+│       └── DeleteTrainingSessionHandlerTests.cs
 ├── Helpers/
 │   ├── PaginationHelperTests.cs
 │   └── TestDbHelper.cs
@@ -117,9 +119,9 @@ GymMe.Tests (Project)
 ├── GlobalUsings.cs
 └── GymMe.Tests.csproj
 
+
 ```
 
-    
 ---
 
 
