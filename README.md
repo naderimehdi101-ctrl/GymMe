@@ -13,13 +13,14 @@ A modern backend API for Gym Management built with **.NET Core Minimal APIs**, *
 GymMe (Solution)
 ├── GymMe (Project)
 │   ├── BackgroundServices/
-│   │   ├── IdempotencyCleanUp.cs
+│   │   ├── IdempotencyCleanupService.cs
 │   │   ├── MembershipExpirationService.cs
 │   │   └── TrainingSessionCompletionService.cs
 │   ├── Database/
 │   │   └── AppDbContext.cs
 │   ├── Extensions/
-│   │   ├── EndpointExtensions.cs
+│   │   ├── EndpointExtensions.cs        # IEndpoint + MapEndpoints auto-discovery
+│   │   ├── ResultExtensions.cs          # Typed error -> ProblemDetails mapping
 │   │   ├── ServiceExtensions.cs
 │   │   └── ValidationExtensions.cs
 │   ├── Features/
@@ -39,7 +40,7 @@ GymMe (Solution)
 │   │   ├── Members/
 │   │   │   ├── CreateMember/
 │   │   │   ├── DeleteMember/
-│   │   │   ├── GetAllMember/
+│   │   │   ├── GetAllMembers/
 │   │   │   ├── GetMember/
 │   │   │   └── UpdateMember/
 │   │   ├── Memberships/
@@ -51,7 +52,11 @@ GymMe (Solution)
 │   │   ├── MyProfile/
 │   │   │   └── GetMyProfile/
 │   │   └── TrainingSessions/
-│   │       └── CreateTrainingSession/
+│   │       ├── CreateTrainingSession/
+│   │       ├── DeleteTrainingSession/
+│   │       ├── GetAllTrainingSessions/
+│   │       ├── GetTrainingSession/
+│   │       └── UpdateTrainingSession/
 │   ├── Globals/
 │   │   ├── GlobalExceptionHandler.cs
 │   │   ├── GlobalIdempotencyFilter.cs
@@ -59,16 +64,20 @@ GymMe (Solution)
 │   │   └── GlobalValidationFilter.cs
 │   ├── Helpers/
 │   │   ├── CacheTags.cs
+│   │   ├── ClaimPrincipal.cs            # GetUserId() / GetRole() extensions
+│   │   ├── Errors.cs                    # Typed FluentResults errors
 │   │   ├── FluentResults.cs
 │   │   └── PaginationHelper.cs
 │   ├── Infrastructures/
 │   │   ├── AuthAndAuthZ.cs
 │   │   ├── DatabaseSeed.cs
+│   │   ├── JwtSigningKeyProvider.cs     # Cached signing key / credentials
 │   │   ├── RateLimiting.cs
 │   │   └── Swagger.cs
 │   ├── Models/
 │   │   ├── GymPlan.cs
 │   │   ├── IdempotencyRecord.cs
+│   │   ├── JwtOptions.cs
 │   │   ├── Member.cs
 │   │   ├── Membership.cs
 │   │   ├── Role.cs
@@ -83,8 +92,6 @@ GymMe (Solution)
 ├── dotnet-tools.json
 ├── GymMe.slnx
 └── README.md
-
-
 
 ```
 
